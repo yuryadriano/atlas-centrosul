@@ -1,4 +1,4 @@
-<?php
+<;?php
 /**
  * Atlas Centro Sul — Perfil do Utilizador
  */

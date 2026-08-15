@@ -1,0 +1,27 @@
+# ─────────────────────────────────────────────────────────────
+# Atlas Centro Sul — Diretivas para Web Crawlers
+# ─────────────────────────────────────────────────────────────
+
+User-agent: *
+
+# Rotas públicas (permitir rastreamento)
+Allow: /
+Allow: /sobre
+Allow: /blog
+Allow: /post
+Allow: /galeria
+Allow: /contacto
+Allow: /servicos/
+Allow: /assets/
+Allow: /uploads/
+
+# Painel administrativo (bloquear)
+Disallow: /admin/
+
+# Pastas internas de sistema (já bloqueadas via .htaccess com 403)
+Disallow: /app/
+Disallow: /partials/
+Disallow: /database/
+
+# Sitemap (será criado num próximo passo)
+Sitemap: https://atlascentrosul.ao/sitemap.xml

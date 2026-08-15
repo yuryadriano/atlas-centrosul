@@ -15,6 +15,9 @@ Options -Indexes
 # Compatível localmente (/atlas/) e em produção (raiz do domínio)
 RedirectMatch 403 ^/(atlas/)?(app|partials|database)(/.*)?$
 
+# Bloquear acesso público ao utilitário de reset de senha (admin/reset.php)
+RedirectMatch 403 ^/(atlas/)?admin/reset(\.php)?$
+
 # URLs Amigáveis: Permite carregar ficheiros ocultando a extensão .php
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}\.php -f
