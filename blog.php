@@ -33,7 +33,7 @@ $categorias = ['energia-industria','saude-bem-estar','agronegocio','comercio-inv
 <div style="padding-top:var(--nav-h)">
 <section class="page-hero">
     <div class="container page-hero-content">
-        <div class="breadcrumb"><a href="/atlas/">Início</a> <span>/</span> Blog & Notícias</div>
+        <div class="breadcrumb"><a href="<?= url('/') ?>">Início</a> <span>/</span> Blog & Notícias</div>
         <h1 style="color:var(--white);font-weight:900;">Blog & Notícias</h1>
         <p style="color:rgba(255,255,255,.7);font-size:16px;margin-top:8px;max-width:500px;">Artigos, análises e novidades dos nossos setores de atuação.</p>
     </div>
@@ -82,7 +82,7 @@ $categorias = ['energia-industria','saude-bem-estar','agronegocio','comercio-inv
                     <p class="news-excerpt"><?= htmlspecialchars($post['resumo'] ? $post['resumo'] : truncar(strip_tags($post['corpo']), 120)) ?></p>
                     <div class="news-footer">
                         <span class="news-date"><?= formatarData($post['criado_em']) ?></span>
-                        <a href="/atlas/post.php?slug=<?= htmlspecialchars($post['slug']) ?>" class="news-link">Ler mais →</a>
+                        <a href="<?= url('/post?slug=' . urlencode($post['slug'])) ?>" class="news-link">Ler mais →</a>
                     </div>
                 </div>
             </article>

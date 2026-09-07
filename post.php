@@ -2,12 +2,12 @@
 require_once __DIR__ . '/app/helpers.php';
 $pdo  = getDB();
 $slug = sanitizar($_GET['slug'] ?? '');
-if (empty($slug)) { header('Location: /atlas/blog.php'); exit; }
+if (empty($slug)) { header('Location: ' . url('/blog')); exit; }
 
 $stmt = $pdo->prepare("SELECT * FROM posts WHERE slug = :slug AND publicado = 1 LIMIT 1");
 $stmt->execute([':slug' => $slug]);
 $post = $stmt->fetch();
-if (!$post) { header('HTTP/1.0 404 Not Found'); include __DIR__ . '/partials/_header.php'; echo '<div style="text-align:center;padding:200px 24px;"><h1>Artigo não encontrado</h1><a href="/atlas/blog.php" class="btn btn-navy" style="margin-top:20px;">← Voltar ao Blog</a></div>'; include __DIR__ . '/partials/_footer.php'; exit; }
+if (!$post) { header('HTTP/1.0 404 Not Found'); include __DIR__ . '/partials/_header.php'; echo '<div style="text-align:center;padding:200px 24px;"><h1>Artigo não encontrado</h1><a href="' . url('/blog') . '" class="btn btn-navy" style="margin-top:20px;">← Voltar ao Blog</a></div>'; include __DIR__ . '/partials/_footer.php'; exit; }
 
 // Posts relacionados
 $relacionados = $pdo->prepare("SELECT * FROM posts WHERE categoria = :cat AND id != :id AND publicado = 1 ORDER BY criado_em DESC LIMIT 3");
@@ -16,6 +16,10 @@ $relacionados = $relacionados->fetchAll();
 
 $pageTitle = $post['titulo'];
 $metaDesc  = $post['resumo'] ? $post['resumo'] : truncar(strip_tags($post['corpo']), 160);
+$ogType    = 'article';
+if (!empty($post['imagem_destaque'])) {
+    $ogImage = $post['imagem_destaque'];
+}
 ?>
 <?php include __DIR__ . '/partials/_header.php'; ?>
 <div style="padding-top:var(--nav-h);">
@@ -23,8 +27,8 @@ $metaDesc  = $post['resumo'] ? $post['resumo'] : truncar(strip_tags($post['corpo
 <div class="breadcrumb-bar">
     <div class="container">
         <nav class="breadcrumb">
-            <a href="/atlas/">Início</a> <span>/</span>
-            <a href="/atlas/blog.php">Blog</a> <span>/</span>
+            <a href="<?= url('/') ?>">Início</a> <span>/</span>
+            <a href="<?= url('/blog') ?>">Blog</a> <span>/</span>
             <span><?= htmlspecialchars(truncar($post['titulo'], 50)) ?></span>
         </nav>
     </div>
@@ -71,7 +75,7 @@ $metaDesc  = $post['resumo'] ? $post['resumo'] : truncar(strip_tags($post['corpo
                         <a href="https://wa.me/?text=<?= urlencode($post['titulo'] . ' — http://'.$_SERVER['HTTP_HOST'].$_SERVER['REQUEST_URI']) ?>" target="_blank" class="btn btn-navy btn-sm" style="border-radius:var(--radius);">WhatsApp</a>
                     </div>
                 </div>
-                <a href="/atlas/blog.php" class="btn btn-navy btn-sm" style="border-radius:var(--radius);">← Voltar ao Blog</a>
+                <a href="<?= url('/blog') ?>" class="btn btn-navy btn-sm" style="border-radius:var(--radius);">← Voltar ao Blog</a>
             </div>
         </div>
     </div>
@@ -98,7 +102,7 @@ $metaDesc  = $post['resumo'] ? $post['resumo'] : truncar(strip_tags($post['corpo
                     <h3 class="news-title" style="font-size:15px;"><?= htmlspecialchars($r['titulo']) ?></h3>
                     <div class="news-footer">
                         <span class="news-date"><?= formatarData($r['criado_em']) ?></span>
-                        <a href="/atlas/post.php?slug=<?= htmlspecialchars($r['slug']) ?>" class="news-link">Ler →</a>
+                        <a href="<?= url('/post?slug=' . urlencode($r['slug'])) ?>" class="news-link">Ler →</a>
                     </div>
                 </div>
             </article>

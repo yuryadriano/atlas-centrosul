@@ -32,7 +32,7 @@ $mapsEmbed = config('maps_embed');
 
 <section class="page-hero">
     <div class="container page-hero-content">
-        <div class="breadcrumb"><a href="/atlas/">Início</a> <span>/</span> Contacto</div>
+        <div class="breadcrumb"><a href="<?= url('/') ?>">Início</a> <span>/</span> Contacto</div>
         <h1 style="color:var(--white);font-weight:900;">Fale Connosco</h1>
         <p style="color:rgba(255,255,255,.7);font-size:16px;margin-top:8px;">Estamos prontos para responder às suas questões e propor soluções à medida.</p>
     </div>

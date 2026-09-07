@@ -43,7 +43,7 @@ $paginaActual = basename($_SERVER['PHP_SELF']);
         </a>
 
         <div class="nav-section" style="margin-top:12px">Site</div>
-        <a href="/atlas/index.php" target="_blank">
+        <a href="<?= url('/') ?>" target="_blank">
             <span class="nav-icon">🌐</span> Ver Site
         </a>
     </nav>

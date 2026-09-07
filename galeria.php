@@ -36,7 +36,7 @@ $categorias = ['energia-industria','saude-bem-estar','agronegocio','comercio-inv
 
 <section class="page-hero">
     <div class="container page-hero-content">
-        <div class="breadcrumb"><a href="/atlas/">Início</a> <span>/</span> Galeria</div>
+        <div class="breadcrumb"><a href="<?= url('/') ?>">Início</a> <span>/</span> Galeria</div>
         <h1 style="color:var(--white);font-weight:900;">Galeria Multimédia</h1>
         <p style="color:rgba(255,255,255,.7);font-size:16px;margin-top:8px;max-width:500px;">Fotos e vídeos dos nossos projetos, atividades e conquistas.</p>
     </div>
@@ -46,12 +46,12 @@ $categorias = ['energia-industria','saude-bem-estar','agronegocio','comercio-inv
     <div class="container">
         <!-- Filtros (Estilo Omatapalo) -->
         <div style="display:flex;gap:8px;margin-bottom:40px;flex-wrap:wrap;align-items:center;">
-            <a href="/atlas/galeria.php" style="display:inline-flex;align-items:center;padding:12px 24px;border:1px solid <?= !$filtroTipo && !$filtrocat ? 'var(--navy)' : 'var(--gray-200)' ?>;background:<?= !$filtroTipo && !$filtrocat ? 'var(--navy)' : 'var(--white)' ?>;color:<?= !$filtroTipo && !$filtrocat ? 'var(--white)' : 'var(--navy)' ?>;border-radius:var(--radius);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;transition:var(--transition);">Todos</a>
-            <a href="/atlas/galeria.php?tipo=foto" style="display:inline-flex;align-items:center;padding:12px 24px;border:1px solid <?= $filtroTipo === 'foto' ? 'var(--navy)' : 'var(--gray-200)' ?>;background:<?= $filtroTipo === 'foto' ? 'var(--navy)' : 'var(--white)' ?>;color:<?= $filtroTipo === 'foto' ? 'var(--white)' : 'var(--navy)' ?>;border-radius:var(--radius);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;transition:var(--transition);">📷 Fotos</a>
-            <a href="/atlas/galeria.php?tipo=video" style="display:inline-flex;align-items:center;padding:12px 24px;border:1px solid <?= $filtroTipo === 'video' ? 'var(--navy)' : 'var(--gray-200)' ?>;background:<?= $filtroTipo === 'video' ? 'var(--navy)' : 'var(--white)' ?>;color:<?= $filtroTipo === 'video' ? 'var(--white)' : 'var(--navy)' ?>;border-radius:var(--radius);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;transition:var(--transition);">🎥 Vídeos</a>
+            <a href="<?= url('/galeria') ?>" style="display:inline-flex;align-items:center;padding:12px 24px;border:1px solid <?= !$filtroTipo && !$filtrocat ? 'var(--navy)' : 'var(--gray-200)' ?>;background:<?= !$filtroTipo && !$filtrocat ? 'var(--navy)' : 'var(--white)' ?>;color:<?= !$filtroTipo && !$filtrocat ? 'var(--white)' : 'var(--navy)' ?>;border-radius:var(--radius);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;transition:var(--transition);">Todos</a>
+            <a href="<?= url('/galeria?tipo=foto') ?>" style="display:inline-flex;align-items:center;padding:12px 24px;border:1px solid <?= $filtroTipo === 'foto' ? 'var(--navy)' : 'var(--gray-200)' ?>;background:<?= $filtroTipo === 'foto' ? 'var(--navy)' : 'var(--white)' ?>;color:<?= $filtroTipo === 'foto' ? 'var(--white)' : 'var(--navy)' ?>;border-radius:var(--radius);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;transition:var(--transition);">📷 Fotos</a>
+            <a href="<?= url('/galeria?tipo=video') ?>" style="display:inline-flex;align-items:center;padding:12px 24px;border:1px solid <?= $filtroTipo === 'video' ? 'var(--navy)' : 'var(--gray-200)' ?>;background:<?= $filtroTipo === 'video' ? 'var(--navy)' : 'var(--white)' ?>;color:<?= $filtroTipo === 'video' ? 'var(--white)' : 'var(--navy)' ?>;border-radius:var(--radius);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;transition:var(--transition);">🎥 Vídeos</a>
             <span style="width:1px;background:var(--gray-200);margin:0 8px;align-self:stretch;"></span>
             <?php foreach ($categorias as $cat): ?>
-            <a href="/atlas/galeria.php?cat=<?= $cat ?>" style="display:inline-flex;align-items:center;padding:12px 24px;border:1px solid <?= $filtrocat === $cat ? 'var(--gold)' : 'var(--gray-200)' ?>;background:<?= $filtrocat === $cat ? 'var(--gold)' : 'var(--white)' ?>;color:<?= $filtrocat === $cat ? 'var(--navy-dark)' : 'var(--navy)' ?>;border-radius:var(--radius);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;transition:var(--transition);">
+            <a href="<?= url('/galeria?cat=' . urlencode($cat)) ?>" style="display:inline-flex;align-items:center;padding:12px 24px;border:1px solid <?= $filtrocat === $cat ? 'var(--gold)' : 'var(--gray-200)' ?>;background:<?= $filtrocat === $cat ? 'var(--gold)' : 'var(--white)' ?>;color:<?= $filtrocat === $cat ? 'var(--navy-dark)' : 'var(--navy)' ?>;border-radius:var(--radius);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;transition:var(--transition);">
                 <?= iconeCategoria($cat) ?> &nbsp; <?= labelCategoria($cat) ?>
             </a>
             <?php endforeach; ?>

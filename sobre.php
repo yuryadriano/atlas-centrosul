@@ -9,7 +9,7 @@ $navSolid  = true;
 
 <section class="page-hero">
     <div class="container page-hero-content">
-        <div class="breadcrumb"><a href="/atlas/">Início</a> <span>/</span> Sobre Nós</div>
+        <div class="breadcrumb"><a href="<?= url('/') ?>">Início</a> <span>/</span> Sobre Nós</div>
         <h1 style="color:var(--white);font-weight:900;">Sobre a Atlas Centro Sul</h1>
         <p style="color:rgba(255,255,255,.7);font-size:16px;margin-top:8px;max-width:500px;">Conheça a empresa, os seus fundadores e a visão que nos move.</p>
     </div>
@@ -34,7 +34,7 @@ $navSolid  = true;
             </div>
             <div style="position:relative;">
                 <div style="background:linear-gradient(135deg,var(--navy),var(--navy-mid));border-radius:var(--radius-lg);height:400px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-md);overflow:hidden;">
-                    <img src="/atlas/assets/img/logo.png" alt="Atlas Centro Sul" style="width:60%;height:60%;object-fit:contain;filter:brightness(0) invert(1);opacity:.15;">
+                    <img src="<?= url('/assets/img/logo.png') ?>" alt="Atlas Centro Sul" style="width:60%;height:60%;object-fit:contain;filter:brightness(0) invert(1);opacity:.15;">
                 </div>
                 <div class="about-badge-float" style="border-radius:var(--radius);">
                     <div class="num"><?= date('Y') - (int)config('ano_fundacao','2025') + 1 ?></div>

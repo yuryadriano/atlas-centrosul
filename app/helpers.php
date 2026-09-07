@@ -145,3 +145,19 @@ function obterFlash(): array|null {
     }
     return null;
 }
+
+// ── URLs e Rotas ─────────────────────────────────────────────
+
+function url(string $caminho = ''): string {
+    static $base = null;
+    if ($base === null) {
+        $script = $_SERVER['SCRIPT_NAME'] ?? '';
+        $base = (strpos($script, '/atlas') === 0) ? '/atlas' : '';
+    }
+    $caminhoLimpo = '/' . ltrim($caminho, '/');
+    if ($caminhoLimpo === '/') {
+        return $base ? $base . '/' : '/';
+    }
+    return $base . $caminhoLimpo;
+}
+

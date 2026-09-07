@@ -72,8 +72,8 @@ if (empty($slogan1) && empty($slogan2)) {
         </h1>
         <p><?= htmlspecialchars(config('hero_subtitulo', 'A Atlas Centro Sul atua nos setores de energia, saúde, agronegócio e comércio — criando valor sustentável para Angola.')) ?></p>
         <div style="display:flex;gap:16px;flex-wrap:wrap;">
-            <a href="/atlas/sobre.php" class="btn btn-white">Conhecer a Atlas</a>
-            <a href="/atlas/contacto.php" class="btn btn-outline-white">Contacto</a>
+            <a href="<?= url('/sobre') ?>" class="btn btn-white">Conhecer a Atlas</a>
+            <a href="<?= url('/contacto') ?>" class="btn btn-outline-white">Contacto</a>
         </div>
     </div>
     <div class="hero-scroll-hint">Scroll</div>
@@ -91,8 +91,8 @@ if (empty($slogan1) && empty($slogan2)) {
         </h1>
         <p><?= htmlspecialchars(config('hero_subtitulo', 'A Atlas Centro Sul atua nos setores de energia & indústria, saúde & bem-estar, agronegócio e comércio — criando valor sustentável para Angola.')) ?></p>
         <div style="display:flex;gap:16px;flex-wrap:wrap;">
-            <a href="/atlas/sobre.php" class="btn btn-white" style="border-radius:var(--radius);">Conhecer a Atlas</a>
-            <a href="/atlas/contacto.php" class="btn btn-outline-white" style="border-radius:var(--radius);">Contacto</a>
+            <a href="<?= url('/sobre') ?>" class="btn btn-white" style="border-radius:var(--radius);">Conhecer a Atlas</a>
+            <a href="<?= url('/contacto') ?>" class="btn btn-outline-white" style="border-radius:var(--radius);">Contacto</a>
         </div>
     </div>
     <div class="hero-scroll-hint">Scroll</div>
@@ -147,8 +147,8 @@ if (empty($slogan1) && empty($slogan2)) {
         <p style="font-size:16px;line-height:1.85;margin-bottom:20px;white-space:pre-line;"><?= htmlspecialchars(config('home_sobre_texto_1', 'Fundada em 2025 em Huambo, a Atlas Centro Sul — Comércio e Serviços, Lda nasceu da visão de empreendedores angolanos determinados a criar uma empresa de referência no centro-sul de Angola.')) ?></p>
         <p style="font-size:15px;color:var(--gray-500);line-height:1.8;margin-bottom:32px;white-space:pre-line;"><?= htmlspecialchars(config('home_sobre_texto_2', 'Duas palavras dão vida à nossa cultura: Fazemos Acontecer! Assumimos um papel activo na construção de uma Angola mais sustentável e com mais serviços.')) ?></p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a href="/atlas/sobre.php" class="btn btn-navy">A Nossa História</a>
-            <a href="/atlas/contacto.php" class="btn btn-outline-navy">Contacto</a>
+            <a href="<?= url('/sobre') ?>" class="btn btn-navy">A Nossa História</a>
+            <a href="<?= url('/contacto') ?>" class="btn btn-outline-navy">Contacto</a>
         </div>
     </div>
 </div>
@@ -198,28 +198,28 @@ if (empty($slogan1) && empty($slogan2)) {
             <p class="section-lead" style="max-width:420px;white-space:pre-line;"><?= htmlspecialchars(config('home_pilares_lead', 'Atuamos em setores complementares que se fortalecem mutuamente — da energia ao campo, da saúde ao comércio.')) ?></p>
         </div>
         <div class="pilares-grid">
-            <a href="/atlas/servicos/energia-industria.php" class="pilar-card">
+            <a href="<?= url('/servicos/energia-industria') ?>" class="pilar-card">
                 <div class="pilar-icon-wrap"><?= htmlspecialchars(config('home_pilar1_icone', '⚙️')) ?></div>
                 <div class="pilar-card-content">
                     <h3 class="pilar-title"><?= nl2br(htmlspecialchars(config('home_pilar1_titulo', "Energia &\nIndústria"))) ?></h3>
                     <p class="pilar-desc"><?= htmlspecialchars(config('home_pilar1_desc', 'Manutenção eletromecânica, soldadura, pintura industrial e apoio técnico ao sector petrolífero onshore e offshore.')) ?></p>
                 </div>
             </a>
-            <a href="/atlas/servicos/saude-bem-estar.php" class="pilar-card">
+            <a href="<?= url('/servicos/saude-bem-estar') ?>" class="pilar-card">
                 <div class="pilar-icon-wrap"><?= htmlspecialchars(config('home_pilar2_icone', '🏥')) ?></div>
                 <div class="pilar-card-content">
                     <h3 class="pilar-title"><?= nl2br(htmlspecialchars(config('home_pilar2_titulo', "Saúde &\nBem-Estar"))) ?></h3>
                     <p class="pilar-desc"><?= htmlspecialchars(config('home_pilar2_desc', 'Clínicas, fisioterapia, laboratórios e fornecimento de equipamentos médicos e hospitalares de alta qualidade.')) ?></p>
                 </div>
             </a>
-            <a href="/atlas/servicos/agronegocio.php" class="pilar-card">
+            <a href="<?= url('/servicos/agronegocio') ?>" class="pilar-card">
                 <div class="pilar-icon-wrap"><?= htmlspecialchars(config('home_pilar3_icone', '🌾')) ?></div>
                 <div class="pilar-card-content">
                     <h3 class="pilar-title"><?= nl2br(htmlspecialchars(config('home_pilar3_titulo', "Agronegócio"))) ?></h3>
                     <p class="pilar-desc"><?= htmlspecialchars(config('home_pilar3_desc', 'Produção, transformação e comercialização de produtos agrícolas — do campo ao mercado, contribuindo para a segurança alimentar.')) ?></p>
                 </div>
             </a>
-            <a href="/atlas/servicos/comercio-investimentos.php" class="pilar-card">
+            <a href="<?= url('/servicos/comercio-investimentos') ?>" class="pilar-card">
                 <div class="pilar-icon-wrap"><?= htmlspecialchars(config('home_pilar4_icone', '🏢')) ?></div>
                 <div class="pilar-card-content">
                     <h3 class="pilar-title"><?= nl2br(htmlspecialchars(config('home_pilar4_titulo', "Comércio &\nInvestimentos"))) ?></h3>
@@ -261,7 +261,7 @@ if (empty($slogan1) && empty($slogan2)) {
                 <span class="section-eyebrow">Multimédia</span>
                 <h2 class="section-title">Galeria de Projetos</h2>
             </div>
-            <a href="/atlas/galeria.php" class="btn btn-navy btn-sm">Ver Galeria Completa →</a>
+            <a href="<?= url('/galeria') ?>" class="btn btn-navy btn-sm">Ver Galeria Completa →</a>
         </div>
         <div class="gallery-grid">
             <?php foreach (array_slice($midiaDestaque, 0, 6) as $i => $item): ?>
@@ -299,7 +299,7 @@ if (empty($slogan1) && empty($slogan2)) {
             <div style="display:flex;gap:8px;align-items:center;">
                 <button class="carousel-nav-btn" onclick="slideNews('prev')" aria-label="Anterior">←</button>
                 <button class="carousel-nav-btn" onclick="slideNews('next')" aria-label="Seguinte">→</button>
-                <a href="/atlas/blog.php" class="btn btn-outline-navy btn-sm" style="margin-left:8px;">Ver Todos</a>
+                <a href="<?= url('/blog') ?>" class="btn btn-outline-navy btn-sm" style="margin-left:8px;">Ver Todos</a>
             </div>
         </div>
         <div class="news-carousel-wrapper">
@@ -321,7 +321,7 @@ if (empty($slogan1) && empty($slogan2)) {
                         <p class="news-excerpt"><?= htmlspecialchars(truncar($post['resumo'] ?: strip_tags($post['corpo']), 120)) ?></p>
                         <div class="news-footer">
                             <span class="news-date"><?= formatarData($post['criado_em']) ?></span>
-                            <a href="/atlas/post.php?slug=<?= htmlspecialchars($post['slug']) ?>" class="news-link">Ler mais →</a>
+                            <a href="<?= url('/post?slug=' . urlencode($post['slug'])) ?>" class="news-link">Ler mais →</a>
                         </div>
                     </div>
                 </article>

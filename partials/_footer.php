@@ -13,7 +13,7 @@ require_once __DIR__ . '/../app/auth.php';
                 <h2>Pronto para trabalhar connosco?</h2>
                 <p>Entre em contacto e descubra como a Atlas pode criar valor para si.</p>
             </div>
-            <a href="/atlas/contacto.php" class="btn btn-navy">Falar Connosco →</a>
+            <a href="<?= url('/contacto') ?>" class="btn btn-navy">Falar Connosco →</a>
         </div>
     </div>
 </section>
@@ -23,7 +23,7 @@ require_once __DIR__ . '/../app/auth.php';
         <div class="footer-grid">
             <!-- Marca -->
             <div class="footer-brand">
-                <img src="/atlas/assets/img/logo.png" alt="Atlas Centro Sul">
+                <img src="<?= url('/assets/img/logo.png') ?>" alt="Atlas Centro Sul">
                 <p><?= htmlspecialchars(truncar(config('sobre_resumo', 'A Atlas Centro Sul é uma empresa angolana multissectorial dedicada a criar valor em múltiplos sectores da economia nacional.'), 140)) ?></p>
                 <div class="footer-socials">
                     <?php if (config('facebook')): ?>
@@ -45,10 +45,10 @@ require_once __DIR__ . '/../app/auth.php';
             <div>
                 <p class="footer-heading">Serviços</p>
                 <ul class="footer-links">
-                    <li><a href="/atlas/servicos/energia-industria.php">⚙️ Energia & Indústria</a></li>
-                    <li><a href="/atlas/servicos/saude-bem-estar.php">🏥 Saúde & Bem-Estar</a></li>
-                    <li><a href="/atlas/servicos/agronegocio.php">🌾 Agronegócio</a></li>
-                    <li><a href="/atlas/servicos/comercio-investimentos.php">🏢 Comércio & Investimentos</a></li>
+                    <li><a href="<?= url('/servicos/energia-industria') ?>">⚙️ Energia & Indústria</a></li>
+                    <li><a href="<?= url('/servicos/saude-bem-estar') ?>">🏥 Saúde & Bem-Estar</a></li>
+                    <li><a href="<?= url('/servicos/agronegocio') ?>">🌾 Agronegócio</a></li>
+                    <li><a href="<?= url('/servicos/comercio-investimentos') ?>">🏢 Comércio & Investimentos</a></li>
                 </ul>
             </div>
 
@@ -56,10 +56,10 @@ require_once __DIR__ . '/../app/auth.php';
             <div>
                 <p class="footer-heading">Empresa</p>
                 <ul class="footer-links">
-                    <li><a href="/atlas/sobre.php">Sobre Nós</a></li>
-                    <li><a href="/atlas/blog.php">Blog & Notícias</a></li>
-                    <li><a href="/atlas/galeria.php">Galeria</a></li>
-                    <li><a href="/atlas/contacto.php">Contacto</a></li>
+                    <li><a href="<?= url('/sobre') ?>">Sobre Nós</a></li>
+                    <li><a href="<?= url('/blog') ?>">Blog & Notícias</a></li>
+                    <li><a href="<?= url('/galeria') ?>">Galeria</a></li>
+                    <li><a href="<?= url('/contacto') ?>">Contacto</a></li>
                 </ul>
             </div>
 
@@ -99,13 +99,13 @@ require_once __DIR__ . '/../app/auth.php';
 
         <div class="footer-bottom">
             <p>© <?= date('Y') ?> <?= htmlspecialchars(config('empresa_nome', 'Atlas Centro Sul — Comércio e Serviços, Lda')) ?>. Todos os direitos reservados.
-                · <a href="/atlas/admin/login.php" style="color: inherit; text-decoration: none; opacity: 0.4; transition: opacity 0.3s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.4">Acesso Restrito</a>
+                · <a href="<?= url('/admin/login.php') ?>" style="color: inherit; text-decoration: none; opacity: 0.4; transition: opacity 0.3s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.4">Acesso Restrito</a>
             </p>
             <p>Huambo, Angola</p>
         </div>
     </div>
 </footer>
 
-<script src="/atlas/assets/js/main.js?v=<?= time() ?>"></script>
+<script src="<?= url('/assets/js/main.js') ?>?v=<?= time() ?>"></script>
 </body>
 </html>

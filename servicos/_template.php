@@ -28,8 +28,8 @@ $navSolid  = true;
     <div style="position:absolute;inset:0;background:<?= $servicoGradiente ?? 'linear-gradient(135deg,#0D1B35,#1B2D5B)' ?>;opacity:.55;"></div>
     <div class="container page-hero-content" style="position:relative;z-index:1;width:100%;">
         <div class="breadcrumb">
-            <a href="/atlas/">Início</a> <span>/</span>
-            <a href="/atlas/#ecossistema">Serviços</a> <span>/</span>
+            <a href="<?= url('/') ?>">Início</a> <span>/</span>
+            <a href="<?= url('/#ecossistema') ?>">Serviços</a> <span>/</span>
             <span><?= htmlspecialchars($servicoTitulo) ?></span>
         </div>
         <div style="font-size:56px;margin-bottom:16px;line-height:1;"><?= $servicoIcone ?></div>
@@ -37,7 +37,7 @@ $navSolid  = true;
         <p style="color:rgba(255,255,255,.75);font-size:16px;margin-top:12px;max-width:560px;line-height:1.75;">
             <?= htmlspecialchars($servicoDesc) ?>
         </p>
-        <a href="/atlas/contacto.php" class="btn btn-gold" style="margin-top:28px;border-radius:var(--radius);">Solicitar Proposta →</a>
+        <a href="<?= url('/contacto') ?>" class="btn btn-gold" style="margin-top:28px;border-radius:var(--radius);">Solicitar Proposta →</a>
     </div>
 </section>
 
@@ -134,7 +134,7 @@ $navSolid  = true;
                     <p class="news-excerpt"><?= htmlspecialchars(truncar($post['resumo'] ?: strip_tags($post['corpo']), 100)) ?></p>
                     <div class="news-footer">
                         <span class="news-date"><?= formatarData($post['criado_em']) ?></span>
-                        <a href="/atlas/post.php?slug=<?= htmlspecialchars($post['slug']) ?>" class="news-link">Ler →</a>
+                        <a href="<?= url('/post?slug=' . urlencode($post['slug'])) ?>" class="news-link">Ler →</a>
                     </div>
                 </div>
             </article>
@@ -153,7 +153,7 @@ $navSolid  = true;
         <p style="color:rgba(255,255,255,.65);font-size:16px;max-width:480px;margin:0 auto 36px;line-height:1.7;">
             A equipa da Atlas Centro Sul está disponível para apresentar soluções personalizadas na área de <?= strtolower(htmlspecialchars($servicoTitulo)) ?>.
         </p>
-        <a href="/atlas/contacto.php" class="btn btn-gold" style="font-size:14px;padding:16px 40px;border-radius:var(--radius);">Contacte-nos Hoje →</a>
+        <a href="<?= url('/contacto') ?>" class="btn btn-gold" style="font-size:14px;padding:16px 40px;border-radius:var(--radius);">Contacte-nos Hoje →</a>
     </div>
 </section>
 

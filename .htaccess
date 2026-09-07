@@ -4,9 +4,13 @@
 
 RewriteEngine On
 
-# Compatibilidade para produção no Coolify: reescrever /atlas/... para /... se a pasta /atlas não existir no root do servidor
+# Em produção no Coolify: redirecionar /atlas/... para /... se a pasta física /atlas não existir
 RewriteCond %{DOCUMENT_ROOT}/atlas !-d
-RewriteRule ^atlas/?(.*)$ /$1 [QSA,L]
+RewriteRule ^atlas/?(.*)$ /$1 [R=301,L,QSA]
+
+# Redirecionar acessos diretos a index.php para a raiz correspondente (/ ou /atlas/)
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s/(.*)index\.php(\?[^\s]*)?\sHTTP/ [NC]
+RewriteRule ^index\.php$ /%1 [R=301,L]
 
 # Impedir listagem pública de ficheiros (Directory Browsing)
 Options -Indexes
@@ -17,6 +21,9 @@ RedirectMatch 403 ^/(atlas/)?(app|partials|database)(/.*)?$
 
 # Bloquear acesso público ao utilitário de reset de senha (admin/reset.php)
 RedirectMatch 403 ^/(atlas/)?admin/reset(\.php)?$
+
+# Sitemap XML
+RewriteRule ^sitemap\.xml$ sitemap.php [NC,L]
 
 # URLs Amigáveis: Permite carregar ficheiros ocultando a extensão .php
 RewriteCond %{REQUEST_FILENAME} !-d

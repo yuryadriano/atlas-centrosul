@@ -39,7 +39,7 @@ $ultimasMensagens = $pdo->query("SELECT id, nome, email, assunto, lida, criado_e
     <header class="topbar">
         <div class="topbar-title">Dashboard</div>
         <div class="topbar-right">
-            <a href="/atlas/index.php" target="_blank" class="btn btn-outline btn-sm">🌐 Ver Site</a>
+            <a href="<?= url('/') ?>" target="_blank" class="btn btn-outline btn-sm">🌐 Ver Site</a>
             <div class="topbar-user">
                 <div class="topbar-avatar"><?= strtoupper(substr($user['nome'], 0, 1)) ?></div>
                 <span><?= htmlspecialchars($user['nome']) ?></span>
@@ -210,7 +210,7 @@ $ultimasMensagens = $pdo->query("SELECT id, nome, email, assunto, lida, criado_e
                 <a href="/atlas/admin/post_form.php" class="btn btn-primary">📝 Novo Artigo</a>
                 <a href="/atlas/admin/midia_form.php" class="btn btn-gold">📷 Adicionar Média</a>
                 <a href="/atlas/admin/configuracoes.php" class="btn btn-outline">⚙️ Configurações</a>
-                <a href="/atlas/index.php" target="_blank" class="btn btn-outline">🌐 Ver Site Público</a>
+                <a href="<?= url('/') ?>" target="_blank" class="btn btn-outline">🌐 Ver Site Público</a>
             </div>
         </div>
     </main>
