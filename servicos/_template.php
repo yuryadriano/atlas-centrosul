@@ -97,13 +97,13 @@ $navSolid  = true;
         <div class="gallery-grid" style="margin-top:32px;">
             <?php foreach (array_slice($midiaServico, 0, 6) as $item): ?>
             <?php if ($item['tipo'] === 'video'): ?>
-            <div class="gallery-item gallery-video" onclick="abrirVideo('<?= htmlspecialchars($item['url_ou_caminho']) ?>', '<?= htmlspecialchars($item['titulo']) ?>')">
+            <div class="gallery-item gallery-video" onclick="abrirVideo('<?= htmlspecialchars(url($item['url_ou_caminho'])) ?>', '<?= htmlspecialchars($item['titulo']) ?>')">
                 <div class="play-btn">▶</div>
                 <p style="color:rgba(255,255,255,.7);font-size:12px;text-align:center;max-width:150px;margin-top:8px;font-weight:600;"><?= htmlspecialchars(truncar($item['titulo'],40)) ?></p>
             </div>
             <?php else: ?>
             <div class="gallery-item">
-                <img src="<?= htmlspecialchars($item['url_ou_caminho']) ?>" alt="<?= htmlspecialchars($item['titulo']) ?>" loading="lazy">
+                <img src="<?= htmlspecialchars(url($item['url_ou_caminho'])) ?>" alt="<?= htmlspecialchars($item['titulo']) ?>" loading="lazy">
                 <div class="gallery-item-overlay"><span class="gallery-item-label"><?= htmlspecialchars(truncar($item['titulo'],40)) ?></span></div>
             </div>
             <?php endif; ?>
@@ -124,7 +124,7 @@ $navSolid  = true;
             <article class="news-card">
                 <div class="news-img-wrapper">
                     <?php if ($post['imagem_destaque']): ?>
-                    <img src="<?= htmlspecialchars($post['imagem_destaque']) ?>" alt="">
+                    <img src="<?= htmlspecialchars(url($post['imagem_destaque'])) ?>" alt="">
                     <?php else: ?>
                     <div class="news-img-placeholder" style="background:var(--navy);color:rgba(255,255,255,.2);font-size:48px;display:flex;align-items:center;justify-content:center;"><?= $servicoIcone ?></div>
                     <?php endif; ?>

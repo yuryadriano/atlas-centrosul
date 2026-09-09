@@ -69,7 +69,7 @@ $categorias = ['energia-industria','saude-bem-estar','agronegocio','comercio-inv
             <article class="news-card">
                 <div class="news-img-wrapper">
                     <?php if ($post['imagem_destaque']): ?>
-                    <img src="<?= htmlspecialchars($post['imagem_destaque']) ?>" alt="<?= htmlspecialchars($post['titulo']) ?>">
+                    <img src="<?= htmlspecialchars(url($post['imagem_destaque'])) ?>" alt="<?= htmlspecialchars($post['titulo']) ?>">
                     <?php else: ?>
                     <div class="news-img-placeholder" style="background:var(--navy);color:rgba(255,255,255,.2);font-size:56px;display:flex;align-items:center;justify-content:center;">
                         <?= iconeCategoria($post['categoria']) ?>

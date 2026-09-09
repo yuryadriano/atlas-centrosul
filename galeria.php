@@ -77,7 +77,7 @@ $categorias = ['energia-industria','saude-bem-estar','agronegocio','comercio-inv
             </div>
             <?php else: ?>
             <div style="<?= $span ?>border-radius:var(--radius);overflow:hidden;position:relative;background:var(--gray-100);">
-                <img src="<?= htmlspecialchars($item['url_ou_caminho']) ?>" alt="<?= htmlspecialchars($item['titulo']) ?>"
+                <img src="<?= htmlspecialchars(url($item['url_ou_caminho'])) ?>" alt="<?= htmlspecialchars($item['titulo']) ?>"
                      style="width:100%;height:100%;object-fit:cover;transition:transform .5s ease;" loading="lazy"
                      onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform=''">
                 <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(13,27,53,.75),transparent 50%);display:flex;align-items:flex-end;padding:16px;opacity:0;transition:.3s;"

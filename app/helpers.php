@@ -154,6 +154,10 @@ function url(string $caminho = ''): string {
         $script = $_SERVER['SCRIPT_NAME'] ?? '';
         $base = (strpos($script, '/atlas') === 0) ? '/atlas' : '';
     }
+    // Se o caminho já vier com /atlas gravado na BD mas a aplicação estiver a correr na raiz (ex: porta 8080)
+    if ($base === '' && strpos($caminho, '/atlas/') === 0) {
+        $caminho = substr($caminho, 6);
+    }
     $caminhoLimpo = '/' . ltrim($caminho, '/');
     if ($caminhoLimpo === '/') {
         return $base ? $base . '/' : '/';

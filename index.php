@@ -113,7 +113,7 @@ if (empty($slogan1) && empty($slogan2)) {
             ['Agronegócio', '🌾'],
             ['Comércio & Investimentos', '🏢'],
             ['Huambo · Angola', '🌍'],
-            ['Fazemos Acontecer', '✦'],
+            ['Fazemos Acontecer', '•'],
         ];
         // Repete 4x para o loop funcionar
         for ($rep = 0; $rep < 4; $rep++):
@@ -129,23 +129,29 @@ if (empty($slogan1) && empty($slogan2)) {
 
 
 <!-- ══════════════════════════════════════════════
-     SOBRE — Split 50/50 (estilo Omatapalo)
+     SOBRE — Split Fotográfico (Engenharia no Terreno)
      ══════════════════════════════════════════════ -->
 <div class="split-section" id="sobre">
-    <!-- Visual: logo/imagem no lado esquerdo -->
+    <!-- Visual: Fotografia de instalações e operações -->
     <div class="split-visual">
-        <div class="split-visual-logo">
-            <img src="/atlas/assets/img/logo.png" alt="Atlas Centro Sul">
+        <img src="<?= url('/assets/img/sobre-institucional.jpg') ?>?v=3" alt="Operações e Infraestrutura Atlas Centro Sul" class="split-visual-img" loading="lazy">
+        <div class="split-visual-overlay"></div>
+        <div class="split-badge">
+            <svg class="split-badge-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>
+                <div class="split-badge-num">Huambo · Angola</div>
+                <div class="split-badge-lbl">Operações & Gestão Multissectorial</div>
+            </div>
         </div>
     </div>
     <!-- Texto no lado direito -->
-    <div class="split-content" style="background:var(--off-white);">
+    <div class="split-content">
         <span class="section-eyebrow"><?= htmlspecialchars(config('home_sobre_subtitulo', 'Quem Somos')) ?></span>
-        <h2 class="section-title" style="margin-bottom:24px;">
+        <h2 class="section-title" style="margin-bottom:20px;">
             <?= nl2br(htmlspecialchars(config('home_sobre_titulo', "A Atlas\nCentro Sul"))) ?>
         </h2>
-        <p style="font-size:16px;line-height:1.85;margin-bottom:20px;white-space:pre-line;"><?= htmlspecialchars(config('home_sobre_texto_1', 'Fundada em 2025 em Huambo, a Atlas Centro Sul — Comércio e Serviços, Lda nasceu da visão de empreendedores angolanos determinados a criar uma empresa de referência no centro-sul de Angola.')) ?></p>
-        <p style="font-size:15px;color:var(--gray-500);line-height:1.8;margin-bottom:32px;white-space:pre-line;"><?= htmlspecialchars(config('home_sobre_texto_2', 'Duas palavras dão vida à nossa cultura: Fazemos Acontecer! Assumimos um papel activo na construção de uma Angola mais sustentável e com mais serviços.')) ?></p>
+        <p style="font-size:15px;line-height:1.75;margin-bottom:16px;white-space:pre-line;"><?= htmlspecialchars(config('home_sobre_texto_1', 'Fundada em 2025 em Huambo, a Atlas Centro Sul — Comércio e Serviços, Lda nasceu da visão de empreendedores angolanos determinados a criar uma empresa de referência no centro-sul de Angola.')) ?></p>
+        <p style="font-size:14px;color:var(--gray-500);line-height:1.7;margin-bottom:28px;white-space:pre-line;"><?= htmlspecialchars(config('home_sobre_texto_2', 'Duas palavras dão vida à nossa cultura: Fazemos Acontecer! Assumimos um papel activo na construção de uma Angola mais sustentável e com mais serviços.')) ?></p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
             <a href="<?= url('/sobre') ?>" class="btn btn-navy">A Nossa História</a>
             <a href="<?= url('/contacto') ?>" class="btn btn-outline-navy">Contacto</a>
@@ -161,22 +167,18 @@ if (empty($slogan1) && empty($slogan2)) {
     <div class="container">
         <div class="stats-grid">
             <div class="stat-item">
-                <span class="stat-icon">⚙️</span>
                 <span class="stat-num counter" data-target="4">4</span>
                 <span class="stat-label">Pilares Estratégicos</span>
             </div>
             <div class="stat-item">
-                <span class="stat-icon">🌍</span>
                 <span class="stat-num">Huambo</span>
                 <span class="stat-label">Centro-Sul de Angola</span>
             </div>
             <div class="stat-item">
-                <span class="stat-icon">🏢</span>
                 <span class="stat-num counter" data-target="2">2</span>
                 <span class="stat-label">Gerentes Fundadores</span>
             </div>
             <div class="stat-item">
-                <span class="stat-icon">📅</span>
                 <span class="stat-num"><?= htmlspecialchars(config('ano_fundacao', '2025')) ?></span>
                 <span class="stat-label">Ano de Fundação</span>
             </div>
@@ -186,44 +188,67 @@ if (empty($slogan1) && empty($slogan2)) {
 
 
 <!-- ══════════════════════════════════════════════
-     OS 4 PILARES — Grid estilo Omatapalo
+     OS 4 PILARES — Grid com Fotografia e Profundidade
      ══════════════════════════════════════════════ -->
 <section class="section section-white" id="ecossistema">
     <div class="container">
-        <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:56px;gap:24px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:44px;gap:24px;flex-wrap:wrap;">
             <div>
                 <span class="section-eyebrow"><?= htmlspecialchars(config('home_pilares_subtitulo', 'Ecossistema Atlas')) ?></span>
                 <h2 class="section-title"><?= nl2br(htmlspecialchars(config('home_pilares_titulo', "Os 4 Pilares\nEstratégicos"))) ?></h2>
             </div>
-            <p class="section-lead" style="max-width:420px;white-space:pre-line;"><?= htmlspecialchars(config('home_pilares_lead', 'Atuamos em setores complementares que se fortalecem mutuamente — da energia ao campo, da saúde ao comércio.')) ?></p>
+            <p class="section-lead" style="max-width:440px;white-space:pre-line;"><?= htmlspecialchars(config('home_pilares_lead', 'Atuamos em setores complementares que se fortalecem mutuamente — da energia ao campo, da saúde ao comércio.')) ?></p>
         </div>
         <div class="pilares-grid">
+            <!-- Pilar 1: Energia & Indústria -->
             <a href="<?= url('/servicos/energia-industria') ?>" class="pilar-card">
-                <div class="pilar-icon-wrap"><?= htmlspecialchars(config('home_pilar1_icone', '⚙️')) ?></div>
-                <div class="pilar-card-content">
-                    <h3 class="pilar-title"><?= nl2br(htmlspecialchars(config('home_pilar1_titulo', "Energia &\nIndústria"))) ?></h3>
-                    <p class="pilar-desc"><?= htmlspecialchars(config('home_pilar1_desc', 'Manutenção eletromecânica, soldadura, pintura industrial e apoio técnico ao sector petrolífero onshore e offshore.')) ?></p>
+                <div class="pilar-card-thumb">
+                    <img src="<?= url('/assets/img/setor-energia.jpg') ?>?v=3" alt="Energia & Indústria" loading="lazy">
+                    <span class="pilar-thumb-badge">⚙️ Energia & Indústria</span>
+                </div>
+                <div class="pilar-card-body">
+                    <h3 class="pilar-title"><?= htmlspecialchars(config('home_pilar1_titulo', "Energia & Indústria")) ?></h3>
+                    <p class="pilar-desc"><?= htmlspecialchars(config('home_pilar1_desc', 'Manutenção eletromecânica, soldadura, pintura industrial e apoio técnico especializado ao sector petrolífero onshore e offshore.')) ?></p>
+                    <span class="pilar-arrow">Conhecer soluções industriais →</span>
                 </div>
             </a>
+
+            <!-- Pilar 2: Saúde & Bem-Estar -->
             <a href="<?= url('/servicos/saude-bem-estar') ?>" class="pilar-card">
-                <div class="pilar-icon-wrap"><?= htmlspecialchars(config('home_pilar2_icone', '🏥')) ?></div>
-                <div class="pilar-card-content">
-                    <h3 class="pilar-title"><?= nl2br(htmlspecialchars(config('home_pilar2_titulo', "Saúde &\nBem-Estar"))) ?></h3>
-                    <p class="pilar-desc"><?= htmlspecialchars(config('home_pilar2_desc', 'Clínicas, fisioterapia, laboratórios e fornecimento de equipamentos médicos e hospitalares de alta qualidade.')) ?></p>
+                <div class="pilar-card-thumb">
+                    <img src="<?= url('/assets/img/setor-saude.jpg') ?>?v=3" alt="Saúde & Bem-Estar" loading="lazy">
+                    <span class="pilar-thumb-badge">🏥 Saúde & Bem-Estar</span>
+                </div>
+                <div class="pilar-card-body">
+                    <h3 class="pilar-title"><?= htmlspecialchars(config('home_pilar2_titulo', "Saúde & Bem-Estar")) ?></h3>
+                    <p class="pilar-desc"><?= htmlspecialchars(config('home_pilar2_desc', 'Clínicas, fisioterapia, laboratórios clínicos e fornecimento de equipamentos médicos e hospitalares de alta qualidade.')) ?></p>
+                    <span class="pilar-arrow">Ver serviços de saúde →</span>
                 </div>
             </a>
+
+            <!-- Pilar 3: Agronegócio -->
             <a href="<?= url('/servicos/agronegocio') ?>" class="pilar-card">
-                <div class="pilar-icon-wrap"><?= htmlspecialchars(config('home_pilar3_icone', '🌾')) ?></div>
-                <div class="pilar-card-content">
-                    <h3 class="pilar-title"><?= nl2br(htmlspecialchars(config('home_pilar3_titulo', "Agronegócio"))) ?></h3>
-                    <p class="pilar-desc"><?= htmlspecialchars(config('home_pilar3_desc', 'Produção, transformação e comercialização de produtos agrícolas — do campo ao mercado, contribuindo para a segurança alimentar.')) ?></p>
+                <div class="pilar-card-thumb">
+                    <img src="<?= url('/assets/img/setor-agro.jpg') ?>?v=3" alt="Agronegócio" loading="lazy">
+                    <span class="pilar-thumb-badge">🌾 Agronegócio</span>
+                </div>
+                <div class="pilar-card-body">
+                    <h3 class="pilar-title"><?= htmlspecialchars(config('home_pilar3_titulo', "Agronegócio")) ?></h3>
+                    <p class="pilar-desc"><?= htmlspecialchars(config('home_pilar3_desc', 'Produção, transformação e comercialização de produtos agrícolas — do campo ao mercado, impulsionando a segurança alimentar.')) ?></p>
+                    <span class="pilar-arrow">Explorar agronegócio →</span>
                 </div>
             </a>
+
+            <!-- Pilar 4: Comércio & Investimentos -->
             <a href="<?= url('/servicos/comercio-investimentos') ?>" class="pilar-card">
-                <div class="pilar-icon-wrap"><?= htmlspecialchars(config('home_pilar4_icone', '🏢')) ?></div>
-                <div class="pilar-card-content">
-                    <h3 class="pilar-title"><?= nl2br(htmlspecialchars(config('home_pilar4_titulo', "Comércio &\nInvestimentos"))) ?></h3>
-                    <p class="pilar-desc"><?= htmlspecialchars(config('home_pilar4_desc', 'Comércio geral de bens e serviços e gestão de participações sociais em empresas parceiras do ecossistema Atlas.')) ?></p>
+                <div class="pilar-card-thumb">
+                    <img src="<?= url('/assets/img/setor-comercio.jpg') ?>?v=3" alt="Comércio & Investimentos" loading="lazy">
+                    <span class="pilar-thumb-badge">🏢 Comércio & Investimentos</span>
+                </div>
+                <div class="pilar-card-body">
+                    <h3 class="pilar-title"><?= htmlspecialchars(config('home_pilar4_titulo', "Comércio & Investimentos")) ?></h3>
+                    <p class="pilar-desc"><?= htmlspecialchars(config('home_pilar4_desc', 'Comércio geral de bens e serviços e gestão estratégica de participações sociais em empresas parceiras no ecossistema Atlas.')) ?></p>
+                    <span class="pilar-arrow">Consultar investimentos →</span>
                 </div>
             </a>
         </div>
@@ -232,18 +257,19 @@ if (empty($slogan1) && empty($slogan2)) {
 
 
 <!-- ══════════════════════════════════════════════
-     FRASE MANIFESTO (estilo Omatapalo "Fazemos Acontecer")
+     FRASE MANIFESTO COM FUNDO INDUSTRIAL
      ══════════════════════════════════════════════ -->
-<section style="background:var(--navy);padding:120px 0;text-align:center;overflow:hidden;position:relative;">
-    <div style="position:absolute;inset:0;opacity:.04;background-image:repeating-linear-gradient(0deg,transparent,transparent 60px,rgba(255,255,255,1) 60px,rgba(255,255,255,1) 61px),repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(255,255,255,1) 60px,rgba(255,255,255,1) 61px);"></div>
-    <div class="container" style="position:relative;z-index:1;">
-        <p style="font-size:12px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;">
+<section class="manifesto-section">
+    <div class="manifesto-bg"></div>
+    <div class="manifesto-overlay"></div>
+    <div class="container manifesto-content">
+        <p class="manifesto-eyebrow">
             <?= htmlspecialchars(config('manifesto_subtitulo', 'A Nossa Cultura')) ?>
         </p>
-        <h2 style="font-size:clamp(3rem,7vw,7rem);font-weight:900;color:var(--white);letter-spacing:-.04em;line-height:.95;">
+        <h2 class="manifesto-title">
             <?= nl2br(htmlspecialchars(config('manifesto_titulo', "Fazemos\nAcontecer!"))) ?>
         </h2>
-        <p style="color:rgba(255,255,255,.5);font-size:16px;margin-top:32px;max-width:580px;margin-left:auto;margin-right:auto;line-height:1.8;">
+        <p class="manifesto-text">
             <?= htmlspecialchars(config('manifesto_texto', 'Assumimos um papel activo na construção de uma Angola mais sustentável, mais próxima e com mais serviços.')) ?>
         </p>
     </div>
@@ -308,7 +334,7 @@ if (empty($slogan1) && empty($slogan2)) {
                 <article class="news-card">
                     <div class="news-img-wrapper">
                         <?php if ($post['imagem_destaque']): ?>
-                        <img src="<?= htmlspecialchars($post['imagem_destaque']) ?>" alt="<?= htmlspecialchars($post['titulo']) ?>">
+                        <img src="<?= htmlspecialchars(url($post['imagem_destaque'])) ?>" alt="<?= htmlspecialchars($post['titulo']) ?>">
                         <?php else: ?>
                         <div class="news-img-placeholder" style="background:var(--navy);color:rgba(255,255,255,.2);font-size:56px;display:flex;align-items:center;justify-content:center;">
                             <?= iconeCategoria($post['categoria']) ?>

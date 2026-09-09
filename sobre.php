@@ -33,10 +33,11 @@ $navSolid  = true;
                 </div>
             </div>
             <div style="position:relative;">
-                <div style="background:linear-gradient(135deg,var(--navy),var(--navy-mid));border-radius:var(--radius-lg);height:400px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-md);overflow:hidden;">
-                    <img src="<?= url('/assets/img/logo.png') ?>" alt="Atlas Centro Sul" style="width:60%;height:60%;object-fit:contain;filter:brightness(0) invert(1);opacity:.15;">
+                <div style="border-radius:var(--radius-lg);height:420px;overflow:hidden;box-shadow:var(--shadow-md);position:relative;border:var(--card-border);">
+                    <img src="<?= url('/assets/img/sobre-institucional.jpg') ?>?v=3" alt="Instalações Corporativas da Atlas Centro Sul" style="width:100%;height:100%;object-fit:cover;display:block;">
+                    <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 65%,rgba(0,26,53,.65) 100%);"></div>
                 </div>
-                <div class="about-badge-float" style="border-radius:var(--radius);">
+                <div class="about-badge-float" style="border-radius:var(--radius-md);box-shadow:var(--shadow-lg);">
                     <div class="num"><?= date('Y') - (int)config('ano_fundacao','2025') + 1 ?></div>
                     <div class="lbl">Ano(s) de<br>Atividade</div>
                 </div>

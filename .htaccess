@@ -6,7 +6,10 @@ RewriteEngine On
 
 # Em produção no Coolify: redirecionar /atlas/... para /... se a pasta física /atlas não existir
 RewriteCond %{DOCUMENT_ROOT}/atlas !-d
-RewriteRule ^atlas/?(.*)$ /$1 [R=301,L,QSA]
+RewriteRule ^atlas/(?:index\.php)?$ / [R=301,L]
+
+RewriteCond %{DOCUMENT_ROOT}/atlas !-d
+RewriteRule ^atlas/(.*)$ /$1 [R=301,L,QSA]
 
 # Redirecionar acessos diretos a index.php para a raiz correspondente (/ ou /atlas/)
 RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s/(.*)index\.php(\?[^\s]*)?\sHTTP/ [NC]

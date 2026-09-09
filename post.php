@@ -52,8 +52,8 @@ if (!empty($post['imagem_destaque'])) {
 
 <?php if ($post['imagem_destaque']): ?>
 <div style="background:var(--white); padding-bottom: 20px;">
-    <div class="container" style="max-width:900px; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md);">
-        <img src="<?= htmlspecialchars($post['imagem_destaque']) ?>" alt="<?= htmlspecialchars($post['titulo']) ?>" style="width: 100%; height: auto; max-height: 520px; object-fit: cover; display: block;">
+    <div class="post-featured-image" style="margin-bottom: 40px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+        <img src="<?= htmlspecialchars(url($post['imagem_destaque'])) ?>" alt="<?= htmlspecialchars($post['titulo']) ?>" style="width: 100%; height: auto; max-height: 520px; object-fit: cover; display: block;">
     </div>
 </div>
 <?php endif; ?>
@@ -91,7 +91,7 @@ if (!empty($post['imagem_destaque'])) {
             <article class="news-card">
                 <div class="news-img-wrapper">
                     <?php if ($r['imagem_destaque']): ?>
-                    <img src="<?= htmlspecialchars($r['imagem_destaque']) ?>" alt="<?= htmlspecialchars($r['titulo']) ?>">
+                    <img src="<?= htmlspecialchars(url($r['imagem_destaque'])) ?>" alt="<?= htmlspecialchars($r['titulo']) ?>">
                     <?php else: ?>
                     <div class="news-img-placeholder" style="background:var(--navy);color:rgba(255,255,255,.2);font-size:48px;display:flex;align-items:center;justify-content:center;">
                         <?= iconeCategoria($r['categoria']) ?>
