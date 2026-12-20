@@ -14,7 +14,7 @@ if (isset($_GET['eliminar']) && is_numeric($_GET['eliminar'])) {
     $stmt = $pdo->prepare("DELETE FROM posts WHERE id = :id");
     $stmt->execute([':id' => (int)$_GET['eliminar']]);
     flashMensagem('success', 'Post eliminado com sucesso.');
-    header('Location: /atlas/admin/posts.php');
+    header('Location: ' . base_path() . '/admin/posts.php');
     exit;
 }
 
@@ -22,7 +22,7 @@ if (isset($_GET['eliminar']) && is_numeric($_GET['eliminar'])) {
 if (isset($_GET['toggle']) && is_numeric($_GET['toggle'])) {
     $stmt = $pdo->prepare("UPDATE posts SET publicado = NOT publicado WHERE id = :id");
     $stmt->execute([':id' => (int)$_GET['toggle']]);
-    header('Location: /atlas/admin/posts.php');
+    header('Location: ' . base_path() . '/admin/posts.php');
     exit;
 }
 
@@ -69,7 +69,7 @@ $categorias = ['energia-industria','saude-bem-estar','agronegocio','comercio-inv
     <title>Blog & Notícias — Atlas Centro Sul Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/atlas/assets/css/admin.css">
+    <link rel="stylesheet" href="<?= base_path() ?>/assets/css/admin.css">
 </head>
 <body>
 <?php include __DIR__ . '/_sidebar.php'; ?>
@@ -77,7 +77,7 @@ $categorias = ['energia-industria','saude-bem-estar','agronegocio','comercio-inv
     <header class="topbar">
         <div class="topbar-title">Blog & Notícias</div>
         <div class="topbar-right">
-            <a href="/atlas/admin/post_form.php" class="btn btn-primary btn-sm">+ Novo Post</a>
+            <a href="<?= base_path() ?>/admin/post_form.php" class="btn btn-primary btn-sm">+ Novo Post</a>
         </div>
     </header>
 
@@ -102,7 +102,7 @@ $categorias = ['energia-industria','saude-bem-estar','agronegocio','comercio-inv
             </select>
             <button type="submit" class="btn btn-outline">Filtrar</button>
             <?php if ($search || $categoria): ?>
-            <a href="/atlas/admin/posts.php" class="btn btn-outline">Limpar</a>
+            <a href="<?= base_path() ?>/admin/posts.php" class="btn btn-outline">Limpar</a>
             <?php endif; ?>
         </form>
 
@@ -116,7 +116,7 @@ $categorias = ['energia-industria','saude-bem-estar','agronegocio','comercio-inv
                 <div class="empty-icon">📭</div>
                 <h3>Sem posts</h3>
                 <p>Crie o primeiro artigo para aparecer no site.</p>
-                <a href="/atlas/admin/post_form.php" class="btn btn-primary" style="margin-top:16px;">+ Criar Post</a>
+                <a href="<?= base_path() ?>/admin/post_form.php" class="btn btn-primary" style="margin-top:16px;">+ Criar Post</a>
             </div>
             <?php else: ?>
             <div class="table-wrapper">
@@ -147,7 +147,7 @@ $categorias = ['energia-industria','saude-bem-estar','agronegocio','comercio-inv
                                 <span class="badge badge-navy"><?= labelCategoria($post['categoria']) ?></span>
                             </td>
                             <td>
-                                <a href="/atlas/admin/posts.php?toggle=<?= $post['id'] ?>" title="Clique para alternar">
+                                <a href="<?= base_path() ?>/admin/posts.php?toggle=<?= $post['id'] ?>" title="Clique para alternar">
                                     <?php if ($post['publicado']): ?>
                                         <span class="badge badge-success">✓ Publicado</span>
                                     <?php else: ?>
@@ -160,8 +160,8 @@ $categorias = ['energia-industria','saude-bem-estar','agronegocio','comercio-inv
                             </td>
                             <td>
                                 <div style="display:flex;gap:6px;">
-                                    <a href="/atlas/admin/post_form.php?id=<?= $post['id'] ?>" class="btn btn-outline btn-sm">✏️ Editar</a>
-                                    <a href="/atlas/admin/posts.php?eliminar=<?= $post['id'] ?>"
+                                    <a href="<?= base_path() ?>/admin/post_form.php?id=<?= $post['id'] ?>" class="btn btn-outline btn-sm">✏️ Editar</a>
+                                    <a href="<?= base_path() ?>/admin/posts.php?eliminar=<?= $post['id'] ?>"
                                        class="btn btn-danger btn-sm"
                                        onclick="return confirm('Eliminar este post permanentemente?')">🗑️</a>
                                 </div>

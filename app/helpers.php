@@ -3,10 +3,12 @@
  * Atlas Centro Sul — Funções Utilitárias
  */
 
+require_once __DIR__ . '/db.php';
+
 // ── Configuração de Erros em Produção ────────────────────────
 $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
 $isLocal = in_array($host, ['localhost', '127.0.0.1', '[::1]']) || (strpos($host, '192.168.') === 0) || (strpos($host, '10.') === 0);
-if (!$isLocal || getenv('APP_ENV') === 'production') {
+if (!$isLocal || APP_ENV === 'production' || getenv('APP_ENV') === 'production') {
     ini_set('display_errors', '0');
     ini_set('log_errors', '1');
     error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED);
@@ -14,8 +16,6 @@ if (!$isLocal || getenv('APP_ENV') === 'production') {
     ini_set('display_errors', '1');
     error_reporting(E_ALL);
 }
-
-require_once __DIR__ . '/db.php';
 
 // ── Texto ────────────────────────────────────────────────────
 
@@ -108,7 +108,8 @@ function uploadImagem(array $ficheiro, string $pasta): string|false {
     $caminho   = $dirUpload . $nomeUnico;
 
     if (move_uploaded_file($ficheiro['tmp_name'], $caminho)) {
-        return '/atlas/uploads/' . $pasta . '/' . $nomeUnico;
+        // Guardado sem prefixo de pasta; url() adiciona /atlas em ambiente local
+        return '/uploads/' . $pasta . '/' . $nomeUnico;
     }
     return false;
 }
@@ -148,14 +149,26 @@ function obterFlash(): array|null {
 
 // ── URLs e Rotas ─────────────────────────────────────────────
 
-function url(string $caminho = ''): string {
+/**
+ * Prefixo da aplicação: '/atlas' no XAMPP local, '' em produção (raiz do domínio).
+ */
+function base_path(): string {
     static $base = null;
     if ($base === null) {
         $script = $_SERVER['SCRIPT_NAME'] ?? '';
-        $base = (strpos($script, '/atlas') === 0) ? '/atlas' : '';
+        $base = (strpos($script, '/atlas/') === 0) ? '/atlas' : '';
     }
-    // Se o caminho já vier com /atlas gravado na BD mas a aplicação estiver a correr na raiz (ex: porta 8080)
-    if ($base === '' && strpos($caminho, '/atlas/') === 0) {
+    return $base;
+}
+
+function url(string $caminho = ''): string {
+    // URLs absolutas (YouTube, CDN, etc.) passam sem alteração
+    if (preg_match('#^(https?:)?//#i', $caminho)) {
+        return $caminho;
+    }
+    $base = base_path();
+    // Caminhos antigos gravados na BD com /atlas/ — normalizar antes de aplicar o prefixo
+    if (strpos($caminho, '/atlas/') === 0) {
         $caminho = substr($caminho, 6);
     }
     $caminhoLimpo = '/' . ltrim($caminho, '/');

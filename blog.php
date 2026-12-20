@@ -48,9 +48,9 @@ $categorias = ['energia-industria','saude-bem-estar','agronegocio','comercio-inv
                        style="width:100%;height:100%;padding:14px 20px;border:1px solid var(--gray-200);border-radius:var(--radius);font-size:14px;outline:none;font-family:var(--font);color:var(--navy-dark);background:var(--white);">
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <a href="/atlas/blog.php" style="display:inline-flex;align-items:center;padding:12px 24px;border:1px solid <?= !$cat ? 'var(--navy)' : 'var(--gray-200)' ?>;background:<?= !$cat ? 'var(--navy)' : 'var(--white)' ?>;color:<?= !$cat ? 'var(--white)' : 'var(--navy)' ?>;border-radius:var(--radius);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;transition:var(--transition);">Todos</a>
+                <a href="<?= base_path() ?>/blog.php" style="display:inline-flex;align-items:center;padding:12px 24px;border:1px solid <?= !$cat ? 'var(--navy)' : 'var(--gray-200)' ?>;background:<?= !$cat ? 'var(--navy)' : 'var(--white)' ?>;color:<?= !$cat ? 'var(--white)' : 'var(--navy)' ?>;border-radius:var(--radius);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;transition:var(--transition);">Todos</a>
                 <?php foreach ($categorias as $c): ?>
-                <a href="/atlas/blog.php?cat=<?= $c ?>" style="display:inline-flex;align-items:center;padding:12px 24px;border:1px solid <?= $cat === $c ? 'var(--navy)' : 'var(--gray-200)' ?>;background:<?= $cat === $c ? 'var(--navy)' : 'var(--white)' ?>;color:<?= $cat === $c ? 'var(--white)' : 'var(--navy)' ?>;border-radius:var(--radius);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;transition:var(--transition);">
+                <a href="<?= base_path() ?>/blog.php?cat=<?= $c ?>" style="display:inline-flex;align-items:center;padding:12px 24px;border:1px solid <?= $cat === $c ? 'var(--navy)' : 'var(--gray-200)' ?>;background:<?= $cat === $c ? 'var(--navy)' : 'var(--white)' ?>;color:<?= $cat === $c ? 'var(--white)' : 'var(--navy)' ?>;border-radius:var(--radius);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;transition:var(--transition);">
                     <?= iconeCategoria($c) ?> &nbsp; <?= labelCategoria($c) ?>
                 </a>
                 <?php endforeach; ?>

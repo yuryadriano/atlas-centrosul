@@ -30,7 +30,7 @@ $ultimasMensagens = $pdo->query("SELECT id, nome, email, assunto, lida, criado_e
     <title>Dashboard — Atlas Centro Sul Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/atlas/assets/css/admin.css">
+    <link rel="stylesheet" href="<?= base_path() ?>/assets/css/admin.css">
 </head>
 <body>
 <?php include __DIR__ . '/_sidebar.php'; ?>
@@ -100,7 +100,7 @@ $ultimasMensagens = $pdo->query("SELECT id, nome, email, assunto, lida, criado_e
             <div class="card">
                 <div class="card-header">
                     <h2>📝 Últimos Posts</h2>
-                    <a href="/atlas/admin/post_form.php" class="btn btn-primary btn-sm">+ Novo</a>
+                    <a href="<?= base_path() ?>/admin/post_form.php" class="btn btn-primary btn-sm">+ Novo</a>
                 </div>
                 <?php if (empty($ultimosPosts)): ?>
                 <div class="empty-state">
@@ -122,7 +122,7 @@ $ultimasMensagens = $pdo->query("SELECT id, nome, email, assunto, lida, criado_e
                         <?php foreach ($ultimosPosts as $post): ?>
                             <tr>
                                 <td style="max-width:200px;">
-                                    <a href="/atlas/admin/post_form.php?id=<?= $post['id'] ?>" style="color:var(--navy);font-weight:600;">
+                                    <a href="<?= base_path() ?>/admin/post_form.php?id=<?= $post['id'] ?>" style="color:var(--navy);font-weight:600;">
                                         <?= htmlspecialchars(truncar($post['titulo'], 50)) ?>
                                     </a>
                                     <div style="font-size:11px;color:var(--gray-500);margin-top:2px;">
@@ -145,7 +145,7 @@ $ultimasMensagens = $pdo->query("SELECT id, nome, email, assunto, lida, criado_e
                     </table>
                 </div>
                 <div style="padding:14px 20px;border-top:1px solid var(--gray-100);">
-                    <a href="/atlas/admin/posts.php" style="font-size:13px;color:var(--navy);font-weight:600;">
+                    <a href="<?= base_path() ?>/admin/posts.php" style="font-size:13px;color:var(--navy);font-weight:600;">
                         Ver todos os posts →
                     </a>
                 </div>
@@ -156,7 +156,7 @@ $ultimasMensagens = $pdo->query("SELECT id, nome, email, assunto, lida, criado_e
             <div class="card">
                 <div class="card-header">
                     <h2>✉️ Mensagens Recentes</h2>
-                    <a href="/atlas/admin/mensagens.php" class="btn btn-outline btn-sm">Ver todas</a>
+                    <a href="<?= base_path() ?>/admin/mensagens.php" class="btn btn-outline btn-sm">Ver todas</a>
                 </div>
                 <?php if (empty($ultimasMensagens)): ?>
                 <div class="empty-state">
@@ -207,9 +207,9 @@ $ultimasMensagens = $pdo->query("SELECT id, nome, email, assunto, lida, criado_e
         <div class="card" style="margin-top:24px;">
             <div class="card-header"><h2>⚡ Ações Rápidas</h2></div>
             <div class="card-body" style="display:flex;gap:14px;flex-wrap:wrap;">
-                <a href="/atlas/admin/post_form.php" class="btn btn-primary">📝 Novo Artigo</a>
-                <a href="/atlas/admin/midia_form.php" class="btn btn-gold">📷 Adicionar Média</a>
-                <a href="/atlas/admin/configuracoes.php" class="btn btn-outline">⚙️ Configurações</a>
+                <a href="<?= base_path() ?>/admin/post_form.php" class="btn btn-primary">📝 Novo Artigo</a>
+                <a href="<?= base_path() ?>/admin/midia_form.php" class="btn btn-gold">📷 Adicionar Média</a>
+                <a href="<?= base_path() ?>/admin/configuracoes.php" class="btn btn-outline">⚙️ Configurações</a>
                 <a href="<?= url('/') ?>" target="_blank" class="btn btn-outline">🌐 Ver Site Público</a>
             </div>
         </div>

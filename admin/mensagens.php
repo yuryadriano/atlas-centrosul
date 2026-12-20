@@ -12,7 +12,7 @@ $flash = obterFlash();
 // Marcar como lida
 if (isset($_GET['ler']) && is_numeric($_GET['ler'])) {
     $pdo->prepare("UPDATE mensagens SET lida = 1 WHERE id = ?")->execute([(int)$_GET['ler']]);
-    header('Location: /atlas/admin/mensagens.php');
+    header('Location: ' . base_path() . '/admin/mensagens.php');
     exit;
 }
 
@@ -20,7 +20,7 @@ if (isset($_GET['ler']) && is_numeric($_GET['ler'])) {
 if (isset($_GET['eliminar']) && is_numeric($_GET['eliminar'])) {
     $pdo->prepare("DELETE FROM mensagens WHERE id = ?")->execute([(int)$_GET['eliminar']]);
     flashMensagem('success', 'Mensagem eliminada.');
-    header('Location: /atlas/admin/mensagens.php');
+    header('Location: ' . base_path() . '/admin/mensagens.php');
     exit;
 }
 
@@ -53,7 +53,7 @@ $mensagens = $stmt->fetchAll();
     <title>Mensagens — Atlas Centro Sul Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/atlas/assets/css/admin.css">
+    <link rel="stylesheet" href="<?= base_path() ?>/assets/css/admin.css">
 </head>
 <body>
 <?php include __DIR__ . '/_sidebar.php'; ?>
@@ -71,7 +71,7 @@ $mensagens = $stmt->fetchAll();
         <div class="card" style="margin-bottom:24px;">
             <div class="card-header">
                 <h2>📩 <?= htmlspecialchars($detalhe['assunto'] ?? 'Sem assunto') ?></h2>
-                <a href="/atlas/admin/mensagens.php" class="btn btn-outline btn-sm">← Voltar</a>
+                <a href="<?= base_path() ?>/admin/mensagens.php" class="btn btn-outline btn-sm">← Voltar</a>
             </div>
             <div class="card-body">
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;">
@@ -99,7 +99,7 @@ $mensagens = $stmt->fetchAll();
                 </div>
                 <div style="margin-top:20px;display:flex;gap:12px;">
                     <a href="mailto:<?= htmlspecialchars($detalhe['email']) ?>?subject=Re: <?= urlencode($detalhe['assunto'] ?? '') ?>" class="btn btn-primary">📧 Responder por Email</a>
-                    <a href="/atlas/admin/mensagens.php?eliminar=<?= $detalhe['id'] ?>" class="btn btn-danger" onclick="return confirm('Eliminar esta mensagem?')">🗑️ Eliminar</a>
+                    <a href="<?= base_path() ?>/admin/mensagens.php?eliminar=<?= $detalhe['id'] ?>" class="btn btn-danger" onclick="return confirm('Eliminar esta mensagem?')">🗑️ Eliminar</a>
                 </div>
             </div>
         </div>
@@ -128,8 +128,8 @@ $mensagens = $stmt->fetchAll();
                             <td><?= !$msg['lida'] ? '<span class="badge badge-info">Nova</span>' : '<span class="badge badge-success">Lida</span>' ?></td>
                             <td>
                                 <div style="display:flex;gap:6px;">
-                                    <a href="/atlas/admin/mensagens.php?ver=<?= $msg['id'] ?>" class="btn btn-outline btn-sm">👁️ Ver</a>
-                                    <a href="/atlas/admin/mensagens.php?eliminar=<?= $msg['id'] ?>" class="btn btn-danger btn-sm" onclick="return confirm('Eliminar?')">🗑️</a>
+                                    <a href="<?= base_path() ?>/admin/mensagens.php?ver=<?= $msg['id'] ?>" class="btn btn-outline btn-sm">👁️ Ver</a>
+                                    <a href="<?= base_path() ?>/admin/mensagens.php?eliminar=<?= $msg['id'] ?>" class="btn btn-danger btn-sm" onclick="return confirm('Eliminar?')">🗑️</a>
                                 </div>
                             </td>
                         </tr>

@@ -340,7 +340,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->execute([':valor' => $sloganConcatenado, ':chave' => 'site_slogan']);
     
     flashMensagem('success', 'Configurações guardadas com sucesso!');
-    header('Location: /atlas/admin/configuracoes.php');
+    header('Location: ' . base_path() . '/admin/configuracoes.php');
     exit;
 }
 
@@ -363,7 +363,7 @@ function cfgVal(array $c, string $key): string {
     <title>Configurações — Atlas Centro Sul Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/atlas/assets/css/admin.css">
+    <link rel="stylesheet" href="<?= base_path() ?>/assets/css/admin.css">
     <style>
         /* Estilo das Abas Premium */
         .tabs-nav {

@@ -3,7 +3,7 @@
  * Atlas Centro Sul — Autenticação e Gestão de Sessões
  */
 
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/helpers.php';
 
 // Iniciar sessão de forma segura
 function iniciarSessao(): void {
@@ -46,7 +46,7 @@ function estaAutenticado(): bool {
 function protegerRota(): void {
     iniciarSessao();
     if (!estaAutenticado()) {
-        header('Location: /atlas/admin/login.php');
+        header('Location: ' . url('/admin/login.php'));
         exit;
     }
 }
@@ -56,7 +56,7 @@ function logout(): void {
     iniciarSessao();
     session_unset();
     session_destroy();
-    header('Location: /atlas/admin/login.php');
+    header('Location: ' . url('/admin/login.php'));
     exit;
 }
 

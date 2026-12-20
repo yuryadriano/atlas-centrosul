@@ -1,0 +1,6 @@
+# Atlas Centro Sul — Segurança da pasta de uploads
+# Impede a execução de scripts carregados (apenas imagens são servidas)
+Options -Indexes -ExecCGI
+<FilesMatch "\.(php[0-9]?|phtml|phar|pl|py|cgi|sh|asp|aspx|jsp)$">
+    Require all denied
+</FilesMatch>

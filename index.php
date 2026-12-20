@@ -64,7 +64,7 @@ if (empty($slogan1) && empty($slogan2)) {
     </div>
     <div class="hero-video-overlay"></div>
     <div class="hero-video-content fade-up">
-        <div style="font-size:12px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;">
+        <div class="hero-eyebrow">
             Huambo · Angola
         </div>
         <h1>
@@ -81,13 +81,13 @@ if (empty($slogan1) && empty($slogan2)) {
 <?php else: ?>
 <!-- Fallback: Hero estático sem vídeo -->
 <section class="hero-static" id="hero">
-    <div class="hero-video-overlay" style="background:linear-gradient(to bottom,rgba(0,26,53,.2) 0%,rgba(0,26,53,.6) 60%,rgba(0,26,53,.95) 100%);"></div>
+    <div class="hero-video-overlay"></div>
     <div class="hero-video-content fade-up" style="position:relative;z-index:2;">
-        <div style="font-size:12px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;">
+        <div class="hero-eyebrow">
             Huambo · Angola
         </div>
         <h1>
-            <?= htmlspecialchars($slogan1) ?><?php if ($slogan2): ?>,<br><span style="color:var(--gold);"><?= htmlspecialchars($slogan2) ?></span><?php endif; ?>
+            <?= htmlspecialchars($slogan1) ?><?php if ($slogan2): ?>,<br><span><?= htmlspecialchars($slogan2) ?></span><?php endif; ?>
         </h1>
         <p><?= htmlspecialchars(config('hero_subtitulo', 'A Atlas Centro Sul atua nos setores de energia & indústria, saúde & bem-estar, agronegócio e comércio — criando valor sustentável para Angola.')) ?></p>
         <div style="display:flex;gap:16px;flex-wrap:wrap;">
@@ -298,7 +298,7 @@ if (empty($slogan1) && empty($slogan2)) {
                 </div>
                 <?php else: ?>
                 <div class="gallery-item">
-                    <img src="<?= htmlspecialchars($item['url_ou_caminho']) ?>" alt="<?= htmlspecialchars($item['titulo']) ?>" loading="lazy">
+                    <img src="<?= htmlspecialchars(url($item['url_ou_caminho'])) ?>" alt="<?= htmlspecialchars($item['titulo']) ?>" loading="lazy">
                     <div class="gallery-item-overlay">
                         <span class="gallery-item-label"><?= htmlspecialchars(truncar($item['titulo'], 40)) ?></span>
                     </div>

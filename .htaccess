@@ -4,6 +4,22 @@
 
 RewriteEngine On
 
+# ── Produção (Hostinger): forçar HTTPS e domínio sem "www" ───────────────
+# Só se aplica a atlascentrosul.ao (não afeta o XAMPP local)
+RewriteCond %{HTTP_HOST} ^(www\.)?atlascentrosul\.ao$ [NC]
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://atlascentrosul.ao%{REQUEST_URI} [L,R=301]
+
+RewriteCond %{HTTP_HOST} ^www\.atlascentrosul\.ao$ [NC]
+RewriteRule ^ https://atlascentrosul.ao%{REQUEST_URI} [L,R=301]
+
+# ── Bloquear ficheiros sensíveis / internos ──────────────────────────────
+<FilesMatch "(^\.|\.(sql|ini|log|md|yml|yaml|bak|env|lock)$|^(Dockerfile|composer\.(json|lock))$)">
+    Require all denied
+</FilesMatch>
+RedirectMatch 403 ^/(atlas/)?\.git(/.*)?$
+
 # Em produção no Coolify: redirecionar /atlas/... para /... se a pasta física /atlas não existir
 RewriteCond %{DOCUMENT_ROOT}/atlas !-d
 RewriteRule ^atlas/(?:index\.php)?$ / [R=301,L]

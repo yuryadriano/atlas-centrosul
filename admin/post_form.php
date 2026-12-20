@@ -15,7 +15,7 @@ if ($id) {
     $stmt = $pdo->prepare("SELECT * FROM posts WHERE id = :id LIMIT 1");
     $stmt->execute([':id' => $id]);
     $post = $stmt->fetch();
-    if (!$post) { header('Location: /atlas/admin/posts.php'); exit; }
+    if (!$post) { header('Location: ' . base_path() . '/admin/posts.php'); exit; }
 }
 
 $erros = [];
@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute([':titulo'=>$titulo,':slug'=>$slug,':resumo'=>$resumo,':corpo'=>$corpo,':categoria'=>$categoria,':img'=>$imagemDestaque,':pub'=>$publicado]);
             flashMensagem('success', 'Post criado com sucesso!');
         }
-        header('Location: /atlas/admin/posts.php');
+        header('Location: ' . base_path() . '/admin/posts.php');
         exit;
     }
 }
@@ -80,7 +80,7 @@ $publicado = isset($_POST['publicado']) ? 1 : ($post['publicado'] ?? 1);
     <title><?= $id ? 'Editar' : 'Novo' ?> Post — Atlas Centro Sul Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/atlas/assets/css/admin.css">
+    <link rel="stylesheet" href="<?= base_path() ?>/assets/css/admin.css">
 </head>
 <body>
 <?php include __DIR__ . '/_sidebar.php'; ?>
@@ -88,7 +88,7 @@ $publicado = isset($_POST['publicado']) ? 1 : ($post['publicado'] ?? 1);
     <header class="topbar">
         <div class="topbar-title"><?= $id ? 'Editar Post' : 'Novo Post' ?></div>
         <div class="topbar-right">
-            <a href="/atlas/admin/posts.php" class="btn btn-outline btn-sm">← Voltar</a>
+            <a href="<?= base_path() ?>/admin/posts.php" class="btn btn-outline btn-sm">← Voltar</a>
         </div>
     </header>
 
@@ -153,7 +153,7 @@ $publicado = isset($_POST['publicado']) ? 1 : ($post['publicado'] ?? 1);
                                 </button>
                             </div>
                             <?php if ($id): ?>
-                            <a href="/atlas/post.php?slug=<?= htmlspecialchars($post['slug'] ?? '') ?>" target="_blank"
+                            <a href="<?= base_path() ?>/post.php?slug=<?= htmlspecialchars($post['slug'] ?? '') ?>" target="_blank"
                                style="display:block;text-align:center;margin-top:12px;font-size:13px;color:var(--navy);">
                                 🌐 Ver no site →
                             </a>
@@ -182,7 +182,7 @@ $publicado = isset($_POST['publicado']) ? 1 : ($post['publicado'] ?? 1);
                         <div class="card-header"><h2>🖼️ Imagem de Destaque</h2></div>
                         <div class="card-body">
                             <?php if (!empty($post['imagem_destaque'])): ?>
-                            <img src="<?= htmlspecialchars($post['imagem_destaque']) ?>" alt="Destaque"
+                            <img src="<?= htmlspecialchars(url($post['imagem_destaque'])) ?>" alt="Destaque"
                                  style="width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:12px;">
                             <?php endif; ?>
                             <input type="file" name="imagem" id="imagem" class="form-control"

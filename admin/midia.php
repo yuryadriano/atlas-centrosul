@@ -14,7 +14,7 @@ if (isset($_GET['eliminar']) && is_numeric($_GET['eliminar'])) {
     $item = $pdo->prepare("SELECT url_ou_caminho FROM midia WHERE id = ?")->execute([(int)$_GET['eliminar']]);
     $pdo->prepare("DELETE FROM midia WHERE id = ?")->execute([(int)$_GET['eliminar']]);
     flashMensagem('success', 'Item de multimédia eliminado.');
-    header('Location: /atlas/admin/midia.php');
+    header('Location: ' . base_path() . '/admin/midia.php');
     exit;
 }
 
@@ -47,7 +47,7 @@ $items = $stmt->fetchAll();
     <title>Multimédia — Atlas Centro Sul Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/atlas/assets/css/admin.css">
+    <link rel="stylesheet" href="<?= base_path() ?>/assets/css/admin.css">
 </head>
 <body>
 <?php include __DIR__ . '/_sidebar.php'; ?>
@@ -55,7 +55,7 @@ $items = $stmt->fetchAll();
     <header class="topbar">
         <div class="topbar-title">Multimédia</div>
         <div class="topbar-right">
-            <a href="/atlas/admin/midia_form.php" class="btn btn-primary btn-sm">+ Adicionar</a>
+            <a href="<?= base_path() ?>/admin/midia_form.php" class="btn btn-primary btn-sm">+ Adicionar</a>
         </div>
     </header>
 
@@ -66,9 +66,9 @@ $items = $stmt->fetchAll();
 
         <!-- Filtros -->
         <div style="display:flex;gap:12px;margin-bottom:20px;">
-            <a href="/atlas/admin/midia.php" class="btn <?= !$filtroTipo ? 'btn-primary' : 'btn-outline' ?>">Todos (<?= $total ?>)</a>
-            <a href="/atlas/admin/midia.php?tipo=foto" class="btn <?= $filtroTipo === 'foto' ? 'btn-primary' : 'btn-outline' ?>">📷 Fotos</a>
-            <a href="/atlas/admin/midia.php?tipo=video" class="btn <?= $filtroTipo === 'video' ? 'btn-primary' : 'btn-outline' ?>">🎥 Vídeos</a>
+            <a href="<?= base_path() ?>/admin/midia.php" class="btn <?= !$filtroTipo ? 'btn-primary' : 'btn-outline' ?>">Todos (<?= $total ?>)</a>
+            <a href="<?= base_path() ?>/admin/midia.php?tipo=foto" class="btn <?= $filtroTipo === 'foto' ? 'btn-primary' : 'btn-outline' ?>">📷 Fotos</a>
+            <a href="<?= base_path() ?>/admin/midia.php?tipo=video" class="btn <?= $filtroTipo === 'video' ? 'btn-primary' : 'btn-outline' ?>">🎥 Vídeos</a>
         </div>
 
         <?php if (empty($items)): ?>
@@ -77,7 +77,7 @@ $items = $stmt->fetchAll();
                 <div class="empty-icon">🖼️</div>
                 <h3>Sem multimédia ainda</h3>
                 <p>Adicione fotos ou vídeos para enriquecer o site.</p>
-                <a href="/atlas/admin/midia_form.php" class="btn btn-primary" style="margin-top:16px;">+ Adicionar Média</a>
+                <a href="<?= base_path() ?>/admin/midia_form.php" class="btn btn-primary" style="margin-top:16px;">+ Adicionar Média</a>
             </div>
         </div>
         <?php else: ?>
@@ -89,7 +89,7 @@ $items = $stmt->fetchAll();
                 <!-- Preview -->
                 <div style="height:160px;background:var(--gray-100);position:relative;overflow:hidden;">
                     <?php if ($item['tipo'] === 'foto'): ?>
-                        <img src="<?= htmlspecialchars($item['url_ou_caminho']) ?>" alt="<?= htmlspecialchars($item['titulo']) ?>"
+                        <img src="<?= htmlspecialchars(url($item['url_ou_caminho'])) ?>" alt="<?= htmlspecialchars($item['titulo']) ?>"
                              style="width:100%;height:100%;object-fit:cover;">
                     <?php else: ?>
                         <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--navy-dark);">
@@ -124,8 +124,8 @@ $items = $stmt->fetchAll();
                     <div style="margin-bottom:12px;"></div>
                     <?php endif; ?>
                     <div style="display:flex;gap:8px;">
-                        <a href="/atlas/admin/midia_form.php?id=<?= $item['id'] ?>" class="btn btn-outline btn-sm" style="flex:1;justify-content:center;">✏️ Editar</a>
-                        <a href="/atlas/admin/midia.php?eliminar=<?= $item['id'] ?>"
+                        <a href="<?= base_path() ?>/admin/midia_form.php?id=<?= $item['id'] ?>" class="btn btn-outline btn-sm" style="flex:1;justify-content:center;">✏️ Editar</a>
+                        <a href="<?= base_path() ?>/admin/midia.php?eliminar=<?= $item['id'] ?>"
                            class="btn btn-danger btn-sm"
                            onclick="return confirm('Eliminar este item?')">🗑️</a>
                     </div>

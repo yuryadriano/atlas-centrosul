@@ -71,8 +71,8 @@ if (!empty($post['imagem_destaque'])) {
                 <div>
                     <p style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;">Partilhar este artigo:</p>
                     <div style="display:flex;gap:8px;">
-                        <a href="https://www.facebook.com/sharer/sharer.php?u=<?= urlencode('http://'.$_SERVER['HTTP_HOST'].$_SERVER['REQUEST_URI']) ?>" target="_blank" class="btn btn-navy btn-sm" style="border-radius:var(--radius);">Facebook</a>
-                        <a href="https://wa.me/?text=<?= urlencode($post['titulo'] . ' — http://'.$_SERVER['HTTP_HOST'].$_SERVER['REQUEST_URI']) ?>" target="_blank" class="btn btn-navy btn-sm" style="border-radius:var(--radius);">WhatsApp</a>
+                        <a href="https://www.facebook.com/sharer/sharer.php?u=<?= urlencode($canonicalUrl) ?>" target="_blank" class="btn btn-navy btn-sm" style="border-radius:var(--radius);">Facebook</a>
+                        <a href="https://wa.me/?text=<?= urlencode($post['titulo'] . ' — ' . $canonicalUrl) ?>" target="_blank" class="btn btn-navy btn-sm" style="border-radius:var(--radius);">WhatsApp</a>
                     </div>
                 </div>
                 <a href="<?= url('/blog') ?>" class="btn btn-navy btn-sm" style="border-radius:var(--radius);">← Voltar ao Blog</a>

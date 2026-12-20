@@ -14,7 +14,7 @@ if ($id) {
     $stmt = $pdo->prepare("SELECT * FROM midia WHERE id = ? LIMIT 1");
     $stmt->execute([$id]);
     $item = $stmt->fetch();
-    if (!$item) { header('Location: /atlas/admin/midia.php'); exit; }
+    if (!$item) { header('Location: ' . base_path() . '/admin/midia.php'); exit; }
 }
 
 $erros = [];
@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute([':titulo'=>$titulo,':descricao'=>$descricao,':tipo'=>$tipo,':url'=>$urlOuCaminho,':cat'=>$categoria,':dest'=>$destaque]);
             flashMensagem('success', 'Média adicionada com sucesso!');
         }
-        header('Location: /atlas/admin/midia.php');
+        header('Location: ' . base_path() . '/admin/midia.php');
         exit;
     }
 }
@@ -79,7 +79,7 @@ $videoUrl  = $_POST['video_url'] ?? ($tipo === 'video' ? ($item['url_ou_caminho'
     <title><?= $id ? 'Editar' : 'Adicionar' ?> Multimédia — Atlas Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/atlas/assets/css/admin.css">
+    <link rel="stylesheet" href="<?= base_path() ?>/assets/css/admin.css">
 </head>
 <body>
 <?php include __DIR__ . '/_sidebar.php'; ?>
@@ -87,7 +87,7 @@ $videoUrl  = $_POST['video_url'] ?? ($tipo === 'video' ? ($item['url_ou_caminho'
     <header class="topbar">
         <div class="topbar-title"><?= $id ? 'Editar' : 'Adicionar' ?> Multimédia</div>
         <div class="topbar-right">
-            <a href="/atlas/admin/midia.php" class="btn btn-outline btn-sm">← Voltar</a>
+            <a href="<?= base_path() ?>/admin/midia.php" class="btn btn-outline btn-sm">← Voltar</a>
         </div>
     </header>
 
@@ -128,7 +128,7 @@ $videoUrl  = $_POST['video_url'] ?? ($tipo === 'video' ? ($item['url_ou_caminho'
                             <div class="form-group" style="margin:0;">
                                 <label>Ficheiro de Imagem</label>
                                 <?php if ($id && $tipo === 'foto' && !empty($item['url_ou_caminho'])): ?>
-                                <img src="<?= htmlspecialchars($item['url_ou_caminho']) ?>" alt=""
+                                <img src="<?= htmlspecialchars(url($item['url_ou_caminho'])) ?>" alt=""
                                      style="width:100%;height:200px;object-fit:cover;border-radius:8px;margin-bottom:10px;">
                                 <?php endif; ?>
                                 <input type="file" name="foto" class="form-control" accept="image/jpeg,image/png,image/webp">

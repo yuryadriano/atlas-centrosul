@@ -2,7 +2,7 @@
 /**
  * Atlas Centro Sul — Utilitário de Recuperação de Palavra-passe
  */
-require_once __DIR__ . '/../app/db.php';
+require_once __DIR__ . '/../app/helpers.php';
 
 $senhaPadrao = 'Atlas@2025';
 $hash = password_hash($senhaPadrao, PASSWORD_DEFAULT);
@@ -86,7 +86,7 @@ try {
         <?= $mensagem ?>
     </div>
     <?php if ($sucesso): ?>
-        <a href="/atlas/admin/login.php" class="btn">Ir para o Login</a>
+        <a href="<?= base_path() ?>/admin/login.php" class="btn">Ir para o Login</a>
     <?php else: ?>
         <a href="" class="btn">Tentar Novamente</a>
     <?php endif; ?>

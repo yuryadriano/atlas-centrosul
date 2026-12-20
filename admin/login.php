@@ -7,7 +7,7 @@ iniciarSessao();
 
 // Se já está autenticado, redirecionar
 if (estaAutenticado()) {
-    header('Location: /atlas/admin/dashboard.php');
+    header('Location: ' . base_path() . '/admin/dashboard.php');
     exit;
 }
 
@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (!login($email, $senha)) {
         $erro = 'Email ou palavra-passe incorretos.';
     } else {
-        header('Location: /atlas/admin/dashboard.php');
+        header('Location: ' . base_path() . '/admin/dashboard.php');
         exit;
     }
 }
@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Login — Atlas Centro Sul Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/atlas/assets/css/admin.css">
+    <link rel="stylesheet" href="<?= base_path() ?>/assets/css/admin.css">
     <style>
         body { display: block; }
         .login-page { display: flex; }
@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <div class="login-page">
     <div class="login-box">
         <div class="login-logo">
-            <img src="/atlas/assets/img/logo.png" alt="Atlas Centro Sul">
+            <img src="<?= base_path() ?>/assets/img/logo.png" alt="Atlas Centro Sul">
             <h1>Atlas Centro Sul</h1>
             <p>Painel de Administração</p>
         </div>
