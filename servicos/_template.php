@@ -5,6 +5,7 @@
  */
 
 $pdo = getDB();
+limparMidiaExemplo();
 
 // Posts da categoria
 $postsServico = $pdo->prepare("SELECT * FROM posts WHERE categoria = :cat AND publicado = 1 ORDER BY criado_em DESC LIMIT 3");

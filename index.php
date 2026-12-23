@@ -8,6 +8,7 @@ require_once __DIR__ . '/app/auth.php';
 iniciarSessao();
 
 $pdo = getDB();
+limparMidiaExemplo();
 $posts = $pdo->query("SELECT * FROM posts WHERE publicado = 1 ORDER BY criado_em DESC LIMIT 3")->fetchAll();
 $midiaDestaque = $pdo->query("SELECT * FROM midia WHERE destaque = 1 ORDER BY criado_em DESC LIMIT 6")->fetchAll();
 

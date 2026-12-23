@@ -152,6 +152,24 @@ function contarMensagensNaoLidas(): int {
     return $count;
 }
 
+/**
+ * Remove automaticamente o vídeo de exemplo (dQw4w9WgXcQ) uma única vez da base de dados.
+ */
+function limparMidiaExemplo(): void {
+    if (config('cleanup_sample_video_done') === '1') {
+        return;
+    }
+    try {
+        $pdo = getDB();
+        $pdo->exec("DELETE FROM midia WHERE url_ou_caminho LIKE '%dQw4w9WgXcQ%'");
+        $stmt = $pdo->prepare("INSERT INTO configuracoes (chave, valor, label) VALUES ('cleanup_sample_video_done', '1', 'Limpeza vídeo exemplo') ON DUPLICATE KEY UPDATE valor = '1'");
+        $stmt->execute();
+        configRefresh();
+    } catch (Exception $e) {
+        // Nunca interromper o carregamento da página
+    }
+}
+
 // ── URLs, Assets & Imagens Institucionais ────────────────────
 
 /**

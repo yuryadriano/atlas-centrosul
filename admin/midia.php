@@ -7,6 +7,7 @@ require_once __DIR__ . '/../app/helpers.php';
 protegerRota();
 
 $pdo   = getDB();
+limparMidiaExemplo();
 $flash = obterFlash();
 
 // Eliminar via POST com CSRF

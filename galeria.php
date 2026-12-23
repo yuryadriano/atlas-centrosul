@@ -4,6 +4,7 @@ $pageTitle = 'Galeria';
 $metaDesc  = 'Galeria de fotos e vídeos dos projetos e atividades da ' . config('site_nome', 'Atlas Centro Sul') . '.';
 $navSolid  = true;
 $pdo       = getDB();
+limparMidiaExemplo();
 
 $filtroTipo = sanitizar($_GET['tipo'] ?? '');
 if (!in_array($filtroTipo, ['foto', 'video'], true)) $filtroTipo = '';
