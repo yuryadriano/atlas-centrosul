@@ -33,6 +33,27 @@ jobs:
             -not -path './deploy/*' \
             -print0 | xargs -0 -n1 php -l
 
+      - name: Detectar pasta correta do site na Hostinger
+        id: detect
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          for dir in "domains/atlascentrosul.ao/public_html/" "public_html/" ""; do
+            if curl -s --ssl -k --user "${FTP_USERNAME}:${FTP_PASSWORD}" "ftp://${FTP_SERVER}/${dir}app/config.php" -o /dev/null; then
+              out="${dir:-./}"
+              echo "Pasta do site encontrada: ${out}"
+              echo "server_dir=${out}" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "Nenhuma pasta esperada contém app/config.php. Listagem da raiz FTP:"
+          curl -s --ssl -k --list-only --user "${FTP_USERNAME}:${FTP_PASSWORD}" "ftp://${FTP_SERVER}/" || true
+          echo "--- Listagem de domains/ ---"
+          curl -s --ssl -k --list-only --user "${FTP_USERNAME}:${FTP_PASSWORD}" "ftp://${FTP_SERVER}/domains/" || true
+          exit 1
+
       - name: Enviar alterações para Hostinger via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -42,7 +63,7 @@ jobs:
           port: 21
           protocol: ftps
           security: loose
-          server-dir: ./
+          server-dir: ${{ steps.detect.outputs.server_dir }}
           exclude: |
             **/.git*
             **/.git*/**
