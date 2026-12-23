@@ -9,7 +9,7 @@ require_once __DIR__ . '/app/db.php';
 header('Content-Type: application/xml; charset=utf-8');
 
 $dominioBase = 'https://atlascentrosul.ao';
-$dataPadrao  = '2026-07-16';
+$dataPadrao  = date('Y-m-d');
 
 // ── 1. Rotas Públicas Estáticas / Institucionais ────────────────
 $paginasEstaticas = [

@@ -41,17 +41,17 @@ $categorias = ['energia-industria','saude-bem-estar','agronegocio','comercio-inv
 
 <section class="section section-light">
     <div class="container">
-        <!-- Filtros (Estilo Omatapalo) -->
-        <form method="GET" style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:48px;align-items:stretch;">
-            <div style="position:relative;flex:1;min-width:280px;">
-                <input type="text" name="q" placeholder="Pesquisar artigos..." value="<?= htmlspecialchars($q) ?>"
-                       style="width:100%;height:100%;padding:14px 20px;border:1px solid var(--gray-200);border-radius:var(--radius);font-size:14px;outline:none;font-family:var(--font);color:var(--navy-dark);background:var(--white);">
+        <!-- Filtros -->
+        <form method="GET" action="<?= url('/blog') ?>" class="blog-filters">
+            <div class="blog-search">
+                <input type="text" name="q" placeholder="Pesquisar artigos..." value="<?= htmlspecialchars($q) ?>" class="form-control">
+                <?php if ($cat): ?><input type="hidden" name="cat" value="<?= htmlspecialchars($cat) ?>"><?php endif; ?>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <a href="<?= base_path() ?>/blog.php" style="display:inline-flex;align-items:center;padding:12px 24px;border:1px solid <?= !$cat ? 'var(--navy)' : 'var(--gray-200)' ?>;background:<?= !$cat ? 'var(--navy)' : 'var(--white)' ?>;color:<?= !$cat ? 'var(--white)' : 'var(--navy)' ?>;border-radius:var(--radius);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;transition:var(--transition);">Todos</a>
+            <div class="gallery-cat-chips">
+                <a href="<?= url('/blog') ?>" class="filter-chip <?= !$cat ? 'active' : '' ?>">Todos</a>
                 <?php foreach ($categorias as $c): ?>
-                <a href="<?= base_path() ?>/blog.php?cat=<?= $c ?>" style="display:inline-flex;align-items:center;padding:12px 24px;border:1px solid <?= $cat === $c ? 'var(--navy)' : 'var(--gray-200)' ?>;background:<?= $cat === $c ? 'var(--navy)' : 'var(--white)' ?>;color:<?= $cat === $c ? 'var(--white)' : 'var(--navy)' ?>;border-radius:var(--radius);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;transition:var(--transition);">
-                    <?= iconeCategoria($c) ?> &nbsp; <?= labelCategoria($c) ?>
+                <a href="<?= url('/blog?cat=' . urlencode($c)) ?>" class="filter-chip <?= $cat === $c ? 'active' : '' ?>">
+                    <?= htmlspecialchars(iconeCategoria($c)) ?> <?= htmlspecialchars(labelCategoria($c)) ?>
                 </a>
                 <?php endforeach; ?>
             </div>
@@ -91,12 +91,12 @@ $categorias = ['energia-industria','saude-bem-estar','agronegocio','comercio-inv
         
         <?php if ($pag['total_paginas'] > 1): ?>
         <div class="pagination">
-            <?php if ($pag['tem_anterior']): ?><a href="?p=<?= $paginaActual-1 ?>&cat=<?= $cat ?>&q=<?= urlencode($q) ?>">← Anterior</a><?php endif; ?>
+            <?php if ($pag['tem_anterior']): ?><a href="?p=<?= $paginaActual-1 ?>&cat=<?= urlencode($cat) ?>&q=<?= urlencode($q) ?>">← Anterior</a><?php endif; ?>
             <?php for ($i = 1; $i <= $pag['total_paginas']; $i++): ?>
                 <?php if ($i === $paginaActual): ?><span class="ativo"><?= $i ?></span>
-                <?php else: ?><a href="?p=<?= $i ?>&cat=<?= $cat ?>&q=<?= urlencode($q) ?>"><?= $i ?></a><?php endif; ?>
+                <?php else: ?><a href="?p=<?= $i ?>&cat=<?= urlencode($cat) ?>&q=<?= urlencode($q) ?>"><?= $i ?></a><?php endif; ?>
             <?php endfor; ?>
-            <?php if ($pag['tem_proximo']): ?><a href="?p=<?= $paginaActual+1 ?>&cat=<?= $cat ?>&q=<?= urlencode($q) ?>">Próximo →</a><?php endif; ?>
+            <?php if ($pag['tem_proximo']): ?><a href="?p=<?= $paginaActual+1 ?>&cat=<?= urlencode($cat) ?>&q=<?= urlencode($q) ?>">Próximo →</a><?php endif; ?>
         </div>
         <?php endif; ?>
         <?php endif; ?>

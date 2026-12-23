@@ -20,46 +20,65 @@ if ($id) {
 $erros = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $titulo    = sanitizar($_POST['titulo'] ?? '');
-    $descricao = sanitizar($_POST['descricao'] ?? '');
-    $tipo      = sanitizar($_POST['tipo'] ?? 'foto');
-    $categoria = sanitizar($_POST['categoria'] ?? 'geral');
-    $destaque  = isset($_POST['destaque']) ? 1 : 0;
-    $videoUrl  = sanitizar($_POST['video_url'] ?? '');
-
-    if (empty($titulo)) $erros[] = 'O título é obrigatório.';
-
-    $urlOuCaminho = $item['url_ou_caminho'] ?? null;
-
-    if ($tipo === 'video') {
-        if (empty($videoUrl) && !$urlOuCaminho) $erros[] = 'Insira o link do vídeo.';
-        if (!empty($videoUrl)) $urlOuCaminho = $videoUrl;
+    if (!verificarCSRFPost()) {
+        $erros[] = 'Pedido inválido (sessão expirada). Recarregue a página e tente novamente.';
     } else {
-        // Upload de foto
-        if (!empty($_FILES['foto']['name'])) {
-            $result = uploadImagem($_FILES['foto'], 'galeria');
-            if ($result) {
-                $urlOuCaminho = $result;
-            } else {
-                $erros[] = 'Imagem inválida. Use JPG, PNG ou WebP (máx. 5MB).';
-            }
-        } elseif (!$urlOuCaminho) {
-            $erros[] = 'Selecione uma foto.';
-        }
-    }
+        $titulo    = sanitizar($_POST['titulo'] ?? '');
+        $descricao = sanitizar($_POST['descricao'] ?? '');
+        $tipo      = sanitizar($_POST['tipo'] ?? 'foto');
+        if (!in_array($tipo, ['foto', 'video'], true)) $tipo = 'foto';
+        $categoria = sanitizar($_POST['categoria'] ?? 'geral');
+        $destaque  = isset($_POST['destaque']) ? 1 : 0;
+        $videoUrlRaw = trim($_POST['video_url'] ?? '');
 
-    if (empty($erros)) {
-        if ($id) {
-            $stmt = $pdo->prepare("UPDATE midia SET titulo=:titulo,descricao=:descricao,tipo=:tipo,url_ou_caminho=:url,categoria=:cat,destaque=:dest WHERE id=:id");
-            $stmt->execute([':titulo'=>$titulo,':descricao'=>$descricao,':tipo'=>$tipo,':url'=>$urlOuCaminho,':cat'=>$categoria,':dest'=>$destaque,':id'=>$id]);
-            flashMensagem('success', 'Item de multimédia atualizado!');
+        if (empty($titulo)) $erros[] = 'O título é obrigatório.';
+
+        $caminhoAntigo = ($item && $item['tipo'] === 'foto') ? ($item['url_ou_caminho'] ?? null) : null;
+        $urlOuCaminho  = $item['url_ou_caminho'] ?? null;
+        $apagarAntigo  = false;
+
+        if ($tipo === 'video') {
+            if ($videoUrlRaw !== '') {
+                $normalizado = normalizarVideoEmbed($videoUrlRaw);
+                if (!filter_var($normalizado, FILTER_VALIDATE_URL)) {
+                    $erros[] = 'O link do vídeo é inválido.';
+                } else {
+                    $urlOuCaminho = $normalizado;
+                    if ($caminhoAntigo) $apagarAntigo = true;
+                }
+            } elseif (!$item || $item['tipo'] !== 'video' || empty($urlOuCaminho)) {
+                $erros[] = 'Insira o link do vídeo.';
+            }
         } else {
-            $stmt = $pdo->prepare("INSERT INTO midia (titulo,descricao,tipo,url_ou_caminho,categoria,destaque) VALUES (:titulo,:descricao,:tipo,:url,:cat,:dest)");
-            $stmt->execute([':titulo'=>$titulo,':descricao'=>$descricao,':tipo'=>$tipo,':url'=>$urlOuCaminho,':cat'=>$categoria,':dest'=>$destaque]);
-            flashMensagem('success', 'Média adicionada com sucesso!');
+            if (!empty($_FILES['foto']['name'])) {
+                $result = uploadImagem($_FILES['foto'], 'galeria');
+                if ($result) {
+                    $urlOuCaminho = $result;
+                    if ($caminhoAntigo) $apagarAntigo = true;
+                } else {
+                    $erros[] = 'Imagem inválida. Use JPG, PNG, WebP ou GIF (máx. 5MB).';
+                }
+            } elseif (!$item || $item['tipo'] !== 'foto' || empty($urlOuCaminho)) {
+                $erros[] = 'Selecione uma foto.';
+            }
         }
-        header('Location: ' . base_path() . '/admin/midia.php');
-        exit;
+
+        if (empty($erros)) {
+            if ($id) {
+                $stmt = $pdo->prepare("UPDATE midia SET titulo=:titulo,descricao=:descricao,tipo=:tipo,url_ou_caminho=:url,categoria=:cat,destaque=:dest WHERE id=:id");
+                $stmt->execute([':titulo'=>$titulo,':descricao'=>$descricao,':tipo'=>$tipo,':url'=>$urlOuCaminho,':cat'=>$categoria,':dest'=>$destaque,':id'=>$id]);
+                if ($apagarAntigo && $caminhoAntigo && $caminhoAntigo !== $urlOuCaminho) {
+                    apagarUpload($caminhoAntigo);
+                }
+                flashMensagem('success', 'Item de multimédia atualizado!');
+            } else {
+                $stmt = $pdo->prepare("INSERT INTO midia (titulo,descricao,tipo,url_ou_caminho,categoria,destaque) VALUES (:titulo,:descricao,:tipo,:url,:cat,:dest)");
+                $stmt->execute([':titulo'=>$titulo,':descricao'=>$descricao,':tipo'=>$tipo,':url'=>$urlOuCaminho,':cat'=>$categoria,':dest'=>$destaque]);
+                flashMensagem('success', 'Média adicionada com sucesso!');
+            }
+            header('Location: ' . base_path() . '/admin/midia.php');
+            exit;
+        }
     }
 }
 
@@ -68,7 +87,7 @@ $tipo      = $_POST['tipo']      ?? ($item['tipo']      ?? 'foto');
 $titulo    = $_POST['titulo']    ?? ($item['titulo']    ?? '');
 $descricao = $_POST['descricao'] ?? ($item['descricao'] ?? '');
 $categoria = $_POST['categoria'] ?? ($item['categoria'] ?? 'geral');
-$destaque  = isset($_POST['destaque']) ? 1 : ($item['destaque'] ?? 0);
+$destaque  = ($_SERVER['REQUEST_METHOD'] === 'POST') ? (isset($_POST['destaque']) ? 1 : 0) : ($item['destaque'] ?? 0);
 $videoUrl  = $_POST['video_url'] ?? ($tipo === 'video' ? ($item['url_ou_caminho'] ?? '') : '');
 ?>
 <!DOCTYPE html>
@@ -77,9 +96,10 @@ $videoUrl  = $_POST['video_url'] ?? ($tipo === 'video' ? ($item['url_ou_caminho'
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $id ? 'Editar' : 'Adicionar' ?> Multimédia — Atlas Admin</title>
+    <link rel="icon" type="image/png" href="<?= htmlspecialchars(imagemSite('img_logo', '/assets/img/logo.png')) ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= base_path() ?>/assets/css/admin.css">
+    <link rel="stylesheet" href="<?= assetUrl('/assets/css/admin.css') ?>">
 </head>
 <body>
 <?php include __DIR__ . '/_sidebar.php'; ?>
@@ -103,7 +123,8 @@ $videoUrl  = $_POST['video_url'] ?? ($tipo === 'video' ? ($item['url_ou_caminho'
         <?php endif; ?>
 
         <form method="POST" action="" enctype="multipart/form-data">
-            <div style="display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start;">
+            <?= campoCSRF() ?>
+            <div class="admin-form-layout">
 
                 <div class="card">
                     <div class="card-body" style="display:flex;flex-direction:column;gap:20px;">
@@ -111,12 +132,12 @@ $videoUrl  = $_POST['video_url'] ?? ($tipo === 'video' ? ($item['url_ou_caminho'
                         <!-- Tipo -->
                         <div class="form-group" style="margin:0;">
                             <label>Tipo de Multimédia *</label>
-                            <div style="display:flex;gap:12px;margin-top:8px;">
-                                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:12px 20px;border:2px solid var(--gray-200);border-radius:8px;flex:1;transition:.2s;" id="lbl-foto">
+                            <div style="display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;">
+                                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:12px 20px;border:2px solid var(--gray-200);border-radius:8px;flex:1;min-width:130px;transition:.2s;" id="lbl-foto">
                                     <input type="radio" name="tipo" value="foto" <?= $tipo === 'foto' ? 'checked' : '' ?> onchange="toggleTipo('foto')">
                                     <span>📷 Foto</span>
                                 </label>
-                                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:12px 20px;border:2px solid var(--gray-200);border-radius:8px;flex:1;transition:.2s;" id="lbl-video">
+                                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:12px 20px;border:2px solid var(--gray-200);border-radius:8px;flex:1;min-width:130px;transition:.2s;" id="lbl-video">
                                     <input type="radio" name="tipo" value="video" <?= $tipo === 'video' ? 'checked' : '' ?> onchange="toggleTipo('video')">
                                     <span>🎥 Vídeo</span>
                                 </label>
@@ -127,12 +148,12 @@ $videoUrl  = $_POST['video_url'] ?? ($tipo === 'video' ? ($item['url_ou_caminho'
                         <div id="campo-foto" style="<?= $tipo === 'video' ? 'display:none' : '' ?>">
                             <div class="form-group" style="margin:0;">
                                 <label>Ficheiro de Imagem</label>
-                                <?php if ($id && $tipo === 'foto' && !empty($item['url_ou_caminho'])): ?>
+                                <?php if ($id && $item && $item['tipo'] === 'foto' && !empty($item['url_ou_caminho'])): ?>
                                 <img src="<?= htmlspecialchars(url($item['url_ou_caminho'])) ?>" alt=""
                                      style="width:100%;height:200px;object-fit:cover;border-radius:8px;margin-bottom:10px;">
                                 <?php endif; ?>
-                                <input type="file" name="foto" class="form-control" accept="image/jpeg,image/png,image/webp">
-                                <p class="form-hint">JPG, PNG, WebP — máx. 5MB</p>
+                                <input type="file" name="foto" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif">
+                                <p class="form-hint">JPG, PNG, WebP ou GIF — máx. 5MB</p>
                             </div>
                         </div>
 
@@ -141,9 +162,9 @@ $videoUrl  = $_POST['video_url'] ?? ($tipo === 'video' ? ($item['url_ou_caminho'
                             <div class="form-group" style="margin:0;">
                                 <label for="video_url">Link do Vídeo (YouTube / Vimeo)</label>
                                 <input type="url" id="video_url" name="video_url" class="form-control"
-                                       placeholder="https://www.youtube.com/embed/..."
+                                       placeholder="https://www.youtube.com/watch?v=... ou https://youtu.be/..."
                                        value="<?= htmlspecialchars($videoUrl) ?>">
-                                <p class="form-hint">Use o link de incorporação (embed) do YouTube ou Vimeo.</p>
+                                <p class="form-hint">Pode colar o link normal do YouTube, youtu.be, Shorts ou Vimeo — convertemos automaticamente para embed.</p>
                             </div>
                         </div>
 
@@ -171,7 +192,7 @@ $videoUrl  = $_POST['video_url'] ?? ($tipo === 'video' ? ($item['url_ou_caminho'
                                 <select name="categoria" id="categoria" class="form-control">
                                     <?php foreach ($categorias as $cat): ?>
                                     <option value="<?= $cat ?>" <?= $categoria === $cat ? 'selected' : '' ?>>
-                                        <?= iconeCategoria($cat) ?> <?= labelCategoria($cat) ?>
+                                        <?= htmlspecialchars(iconeCategoria($cat) . ' ' . labelCategoria($cat)) ?>
                                     </option>
                                     <?php endforeach; ?>
                                 </select>

@@ -21,47 +21,66 @@ if ($id) {
 $erros = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $titulo    = sanitizar($_POST['titulo'] ?? '');
-    $resumo    = sanitizar($_POST['resumo'] ?? '');
-    $corpo     = $_POST['corpo'] ?? '';       // HTML do editor rico — não sanitizar aqui
-    $categoria = sanitizar($_POST['categoria'] ?? 'geral');
-    $publicado = isset($_POST['publicado']) ? 1 : 0;
-    $slug      = criarSlug($titulo);
+    if (!verificarCSRFPost()) {
+        $erros[] = 'Pedido inválido (sessão expirada). Recarregue a página e tente novamente.';
+    } else {
+        $titulo    = sanitizar($_POST['titulo'] ?? '');
+        $resumo    = sanitizar($_POST['resumo'] ?? '');
+        $corpo     = $_POST['corpo'] ?? ''; // HTML do editor rico
+        $categoria = sanitizar($_POST['categoria'] ?? 'geral');
+        $publicado = isset($_POST['publicado']) ? 1 : 0;
 
-    if (empty($titulo)) $erros[] = 'O título é obrigatório.';
-    if (empty($corpo))  $erros[] = 'O corpo do artigo é obrigatório.';
+        if (empty($titulo)) $erros[] = 'O título é obrigatório.';
+        if (empty(trim(strip_tags($corpo)))) $erros[] = 'O corpo do artigo é obrigatório.';
 
-    // Upload de imagem
-    $imagemDestaque = $post['imagem_destaque'] ?? null;
-    if (!empty($_FILES['imagem']['name'])) {
-        $uploadResult = uploadImagem($_FILES['imagem'], 'posts');
-        if ($uploadResult) {
-            $imagemDestaque = $uploadResult;
-        } else {
-            $erros[] = 'Imagem inválida. Use JPG, PNG ou WebP (máx. 5MB).';
-        }
-    }
+        $imagemAntiga   = $post['imagem_destaque'] ?? null;
+        $imagemDestaque = $imagemAntiga;
+        $novaImagemUp   = false;
 
-    if (empty($erros)) {
-        if ($id) {
-            // Atualizar
-            $stmt = $pdo->prepare("UPDATE posts SET titulo=:titulo, slug=:slug, resumo=:resumo, corpo=:corpo, categoria=:categoria, imagem_destaque=:img, publicado=:pub WHERE id=:id");
-            $stmt->execute([':titulo'=>$titulo,':slug'=>$slug,':resumo'=>$resumo,':corpo'=>$corpo,':categoria'=>$categoria,':img'=>$imagemDestaque,':pub'=>$publicado,':id'=>$id]);
-            flashMensagem('success', 'Post atualizado com sucesso!');
-        } else {
-            // Criar
-            // Garantir slug único
-            $slugOriginal = $slug;
-            $counter = 1;
-            while ($pdo->prepare("SELECT id FROM posts WHERE slug = ?")->execute([$slug]) && $pdo->query("SELECT COUNT(*) FROM posts WHERE slug = '$slug'")->fetchColumn() > 0) {
-                $slug = $slugOriginal . '-' . $counter++;
+        if (!empty($_FILES['imagem']['name'])) {
+            $uploadResult = uploadImagem($_FILES['imagem'], 'posts');
+            if ($uploadResult) {
+                $imagemDestaque = $uploadResult;
+                $novaImagemUp   = true;
+            } else {
+                $erros[] = 'Imagem inválida. Use JPG, PNG, WebP ou GIF (máx. 5MB).';
             }
-            $stmt = $pdo->prepare("INSERT INTO posts (titulo,slug,resumo,corpo,categoria,imagem_destaque,publicado) VALUES (:titulo,:slug,:resumo,:corpo,:categoria,:img,:pub)");
-            $stmt->execute([':titulo'=>$titulo,':slug'=>$slug,':resumo'=>$resumo,':corpo'=>$corpo,':categoria'=>$categoria,':img'=>$imagemDestaque,':pub'=>$publicado]);
-            flashMensagem('success', 'Post criado com sucesso!');
         }
-        header('Location: ' . base_path() . '/admin/posts.php');
-        exit;
+
+        if (empty($erros)) {
+            $slug = gerarSlugUnico($pdo, $titulo, $id);
+            if ($id) {
+                $stmt = $pdo->prepare("UPDATE posts SET titulo=:titulo, slug=:slug, resumo=:resumo, corpo=:corpo, categoria=:categoria, imagem_destaque=:img, publicado=:pub WHERE id=:id");
+                $stmt->execute([
+                    ':titulo'    => $titulo,
+                    ':slug'      => $slug,
+                    ':resumo'    => $resumo,
+                    ':corpo'     => $corpo,
+                    ':categoria' => $categoria,
+                    ':img'       => $imagemDestaque,
+                    ':pub'       => $publicado,
+                    ':id'        => $id,
+                ]);
+                if ($novaImagemUp && $imagemAntiga && $imagemAntiga !== $imagemDestaque) {
+                    apagarUpload($imagemAntiga);
+                }
+                flashMensagem('success', 'Post atualizado com sucesso!');
+            } else {
+                $stmt = $pdo->prepare("INSERT INTO posts (titulo,slug,resumo,corpo,categoria,imagem_destaque,publicado) VALUES (:titulo,:slug,:resumo,:corpo,:categoria,:img,:pub)");
+                $stmt->execute([
+                    ':titulo'    => $titulo,
+                    ':slug'      => $slug,
+                    ':resumo'    => $resumo,
+                    ':corpo'     => $corpo,
+                    ':categoria' => $categoria,
+                    ':img'       => $imagemDestaque,
+                    ':pub'       => $publicado,
+                ]);
+                flashMensagem('success', 'Post criado com sucesso!');
+            }
+            header('Location: ' . base_path() . '/admin/posts.php');
+            exit;
+        }
     }
 }
 
@@ -70,7 +89,7 @@ $titulo    = $_POST['titulo']    ?? ($post['titulo']    ?? '');
 $resumo    = $_POST['resumo']    ?? ($post['resumo']    ?? '');
 $corpo     = $_POST['corpo']     ?? ($post['corpo']     ?? '');
 $categoria = $_POST['categoria'] ?? ($post['categoria'] ?? 'geral');
-$publicado = isset($_POST['publicado']) ? 1 : ($post['publicado'] ?? 1);
+$publicado = ($_SERVER['REQUEST_METHOD'] === 'POST') ? (isset($_POST['publicado']) ? 1 : 0) : ($post['publicado'] ?? 1);
 ?>
 <!DOCTYPE html>
 <html lang="pt">
@@ -78,9 +97,10 @@ $publicado = isset($_POST['publicado']) ? 1 : ($post['publicado'] ?? 1);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $id ? 'Editar' : 'Novo' ?> Post — Atlas Centro Sul Admin</title>
+    <link rel="icon" type="image/png" href="<?= htmlspecialchars(imagemSite('img_logo', '/assets/img/logo.png')) ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= base_path() ?>/assets/css/admin.css">
+    <link rel="stylesheet" href="<?= assetUrl('/assets/css/admin.css') ?>">
 </head>
 <body>
 <?php include __DIR__ . '/_sidebar.php'; ?>
@@ -105,7 +125,8 @@ $publicado = isset($_POST['publicado']) ? 1 : ($post['publicado'] ?? 1);
         <?php endif; ?>
 
         <form method="POST" action="" enctype="multipart/form-data">
-            <div style="display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start;">
+            <?= campoCSRF() ?>
+            <div class="admin-form-layout">
 
                 <!-- Coluna principal -->
                 <div style="display:flex;flex-direction:column;gap:20px;">
@@ -153,7 +174,7 @@ $publicado = isset($_POST['publicado']) ? 1 : ($post['publicado'] ?? 1);
                                 </button>
                             </div>
                             <?php if ($id): ?>
-                            <a href="<?= base_path() ?>/post.php?slug=<?= htmlspecialchars($post['slug'] ?? '') ?>" target="_blank"
+                            <a href="<?= url('/post?slug=' . urlencode($post['slug'] ?? '')) ?>" target="_blank"
                                style="display:block;text-align:center;margin-top:12px;font-size:13px;color:var(--navy);">
                                 🌐 Ver no site →
                             </a>
@@ -169,7 +190,7 @@ $publicado = isset($_POST['publicado']) ? 1 : ($post['publicado'] ?? 1);
                                 <select name="categoria" id="categoria" class="form-control">
                                     <?php foreach ($categorias as $cat): ?>
                                     <option value="<?= $cat ?>" <?= $categoria === $cat ? 'selected' : '' ?>>
-                                        <?= iconeCategoria($cat) ?> <?= labelCategoria($cat) ?>
+                                        <?= htmlspecialchars(iconeCategoria($cat) . ' ' . labelCategoria($cat)) ?>
                                     </option>
                                     <?php endforeach; ?>
                                 </select>
@@ -186,8 +207,8 @@ $publicado = isset($_POST['publicado']) ? 1 : ($post['publicado'] ?? 1);
                                  style="width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:12px;">
                             <?php endif; ?>
                             <input type="file" name="imagem" id="imagem" class="form-control"
-                                   accept="image/jpeg,image/png,image/webp">
-                            <p class="form-hint">JPG, PNG, WebP — máx. 5MB</p>
+                                   accept="image/jpeg,image/png,image/webp,image/gif">
+                            <p class="form-hint">JPG, PNG, WebP ou GIF — máx. 5MB</p>
                         </div>
                     </div>
                 </div>

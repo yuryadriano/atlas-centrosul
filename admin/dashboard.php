@@ -11,10 +11,10 @@ $user  = utilizadorActual();
 $flash = obterFlash();
 
 // Estatísticas
-$totalPosts     = $pdo->query("SELECT COUNT(*) FROM posts")->fetchColumn();
-$totalPublicados= $pdo->query("SELECT COUNT(*) FROM posts WHERE publicado = 1")->fetchColumn();
-$totalMidia     = $pdo->query("SELECT COUNT(*) FROM midia")->fetchColumn();
-$totalMensagens = $pdo->query("SELECT COUNT(*) FROM mensagens WHERE lida = 0")->fetchColumn();
+$totalPosts      = $pdo->query("SELECT COUNT(*) FROM posts")->fetchColumn();
+$totalPublicados = $pdo->query("SELECT COUNT(*) FROM posts WHERE publicado = 1")->fetchColumn();
+$totalMidia      = $pdo->query("SELECT COUNT(*) FROM midia")->fetchColumn();
+$totalMensagens  = contarMensagensNaoLidas();
 
 // Últimos posts
 $ultimosPosts = $pdo->query("SELECT id, titulo, categoria, publicado, criado_em FROM posts ORDER BY criado_em DESC LIMIT 6")->fetchAll();
@@ -28,9 +28,10 @@ $ultimasMensagens = $pdo->query("SELECT id, nome, email, assunto, lida, criado_e
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard — Atlas Centro Sul Admin</title>
+    <link rel="icon" type="image/png" href="<?= htmlspecialchars(imagemSite('img_logo', '/assets/img/logo.png')) ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= base_path() ?>/assets/css/admin.css">
+    <link rel="stylesheet" href="<?= assetUrl('/assets/css/admin.css') ?>">
 </head>
 <body>
 <?php include __DIR__ . '/_sidebar.php'; ?>
@@ -39,9 +40,9 @@ $ultimasMensagens = $pdo->query("SELECT id, nome, email, assunto, lida, criado_e
     <header class="topbar">
         <div class="topbar-title">Dashboard</div>
         <div class="topbar-right">
-            <a href="<?= url('/') ?>" target="_blank" class="btn btn-outline btn-sm">🌐 Ver Site</a>
+            <a href="<?= url('/') ?>" target="_blank" class="btn btn-outline btn-sm hide-mobile">🌐 Ver Site</a>
             <div class="topbar-user">
-                <div class="topbar-avatar"><?= strtoupper(substr($user['nome'], 0, 1)) ?></div>
+                <div class="topbar-avatar"><?= htmlspecialchars(inicialNome($user['nome'])) ?></div>
                 <span><?= htmlspecialchars($user['nome']) ?></span>
             </div>
         </div>
@@ -49,16 +50,16 @@ $ultimasMensagens = $pdo->query("SELECT id, nome, email, assunto, lida, criado_e
 
     <main class="content">
         <?php if ($flash): ?>
-        <div class="alert alert-<?= $flash['tipo'] ?>"><?= htmlspecialchars($flash['mensagem']) ?></div>
+        <div class="alert alert-<?= htmlspecialchars($flash['tipo']) ?>"><?= htmlspecialchars($flash['mensagem']) ?></div>
         <?php endif; ?>
 
         <!-- Bem-vindo -->
         <div style="margin-bottom:28px;">
             <h2 style="font-size:22px;font-weight:800;color:var(--navy);">
-                Bem-vindo, <?= htmlspecialchars(explode(' ', $user['nome'])[0]) ?>! 👋
+                Bem-vindo, <?= htmlspecialchars(explode(' ', trim($user['nome']))[0]) ?>! 👋
             </h2>
             <p style="color:var(--gray-500);font-size:14px;margin-top:4px;">
-                <?= date('l, d \d\e F \d\e Y') ?> · Atlas Centro Sul — Comércio e Serviços
+                <?= htmlspecialchars(formatarData(date('Y-m-d'), true)) ?> · <?= htmlspecialchars(config('site_nome', 'Atlas Centro Sul')) ?>
             </p>
         </div>
 
@@ -94,7 +95,7 @@ $ultimasMensagens = $pdo->query("SELECT id, nome, email, assunto, lida, criado_e
             </div>
         </div>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+        <div class="admin-grid-2">
 
             <!-- Últimos Posts -->
             <div class="card">
@@ -121,7 +122,7 @@ $ultimasMensagens = $pdo->query("SELECT id, nome, email, assunto, lida, criado_e
                         <tbody>
                         <?php foreach ($ultimosPosts as $post): ?>
                             <tr>
-                                <td style="max-width:200px;">
+                                <td style="max-width:220px;">
                                     <a href="<?= base_path() ?>/admin/post_form.php?id=<?= $post['id'] ?>" style="color:var(--navy);font-weight:600;">
                                         <?= htmlspecialchars(truncar($post['titulo'], 50)) ?>
                                     </a>
@@ -130,7 +131,7 @@ $ultimasMensagens = $pdo->query("SELECT id, nome, email, assunto, lida, criado_e
                                     </div>
                                 </td>
                                 <td>
-                                    <span class="badge badge-navy"><?= labelCategoria($post['categoria']) ?></span>
+                                    <span class="badge badge-navy"><?= htmlspecialchars(labelCategoria($post['categoria'])) ?></span>
                                 </td>
                                 <td>
                                     <?php if ($post['publicado']): ?>

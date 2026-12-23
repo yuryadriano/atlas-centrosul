@@ -3,15 +3,15 @@
  * Atlas Centro Sul — Sidebar do Painel Administrativo
  */
 require_once __DIR__ . '/../app/auth.php';
-$user    = utilizadorActual();
-$inicial = strtoupper(substr($user['nome'], 0, 1));
+$user         = utilizadorActual();
 $paginaActual = basename($_SERVER['PHP_SELF']);
+$naoLidas     = contarMensagensNaoLidas();
 ?>
 <aside class="sidebar" id="sidebar">
     <div class="sidebar-logo">
-        <img src="<?= base_path() ?>/assets/img/logo.png" alt="Atlas Centro Sul">
+        <img src="<?= htmlspecialchars(imagemSite('img_logo', '/assets/img/logo.png')) ?>" alt="Atlas Centro Sul">
         <div class="sidebar-logo-text">
-            <strong>Atlas Centro Sul</strong>
+            <strong><?= htmlspecialchars(config('site_nome', 'Atlas Centro Sul')) ?></strong>
             <span>Painel Admin</span>
         </div>
         <button class="sidebar-close" id="sidebarCloseBtn" aria-label="Fechar Menu">✕</button>
@@ -32,6 +32,9 @@ $paginaActual = basename($_SERVER['PHP_SELF']);
         </a>
         <a href="<?= base_path() ?>/admin/mensagens.php" class="<?= $paginaActual === 'mensagens.php' ? 'ativo' : '' ?>">
             <span class="nav-icon">✉️</span> Mensagens
+            <?php if ($naoLidas > 0): ?>
+                <span class="nav-badge"><?= $naoLidas ?></span>
+            <?php endif; ?>
         </a>
 
         <div class="nav-section" style="margin-top:12px">Sistema</div>
@@ -84,7 +87,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Fechar ao clicar no backdrop (fundo escuro)
     if (backdrop && sidebar) {
         backdrop.addEventListener('click', function() {
             sidebar.classList.remove('open');
@@ -92,7 +94,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Fechar ao clicar fora do sidebar em mobile
     document.addEventListener('click', function(e) {
         if (sidebar && sidebar.classList.contains('open')) {
             if (!sidebar.contains(e.target) && e.target !== openBtn) {

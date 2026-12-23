@@ -23,5 +23,5 @@ Disallow: /app/
 Disallow: /partials/
 Disallow: /database/
 
-# Sitemap (será criado num próximo passo)
+# Sitemap
 Sitemap: https://atlascentrosul.ao/sitemap.xml

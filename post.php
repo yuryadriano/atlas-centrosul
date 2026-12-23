@@ -52,16 +52,16 @@ if (!empty($post['imagem_destaque'])) {
 
 <?php if ($post['imagem_destaque']): ?>
 <div style="background:var(--white); padding-bottom: 20px;">
-    <div class="post-featured-image" style="margin-bottom: 40px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
-        <img src="<?= htmlspecialchars(url($post['imagem_destaque'])) ?>" alt="<?= htmlspecialchars($post['titulo']) ?>" style="width: 100%; height: auto; max-height: 520px; object-fit: cover; display: block;">
+    <div class="post-featured-image">
+        <img src="<?= htmlspecialchars(url($post['imagem_destaque'])) ?>" alt="<?= htmlspecialchars($post['titulo']) ?>">
     </div>
 </div>
 <?php endif; ?>
 
 <!-- Conteúdo -->
-<div style="background:var(--off-white);padding:60px 0;">
+<div style="background:var(--off-white);padding:48px 0;">
     <div class="container" style="max-width:860px;">
-        <div style="background:#fff;border-radius:var(--radius-lg);padding:48px;box-shadow:var(--shadow);">
+        <div class="post-article-card">
             <div style="font-size:16px;line-height:1.85;color:var(--gray-700);max-width:100%;" class="post-content">
                 <?= $post['corpo'] ?>
             </div>
@@ -70,12 +70,12 @@ if (!empty($post['imagem_destaque'])) {
             <div style="margin-top:48px;padding-top:32px;border-top:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
                 <div>
                     <p style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;">Partilhar este artigo:</p>
-                    <div style="display:flex;gap:8px;">
-                        <a href="https://www.facebook.com/sharer/sharer.php?u=<?= urlencode($canonicalUrl) ?>" target="_blank" class="btn btn-navy btn-sm" style="border-radius:var(--radius);">Facebook</a>
-                        <a href="https://wa.me/?text=<?= urlencode($post['titulo'] . ' — ' . $canonicalUrl) ?>" target="_blank" class="btn btn-navy btn-sm" style="border-radius:var(--radius);">WhatsApp</a>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <a href="https://www.facebook.com/sharer/sharer.php?u=<?= urlencode($canonicalUrl) ?>" target="_blank" rel="noopener" class="btn btn-navy btn-sm">Facebook</a>
+                        <a href="https://wa.me/?text=<?= urlencode($post['titulo'] . ' — ' . $canonicalUrl) ?>" target="_blank" rel="noopener" class="btn btn-navy btn-sm">WhatsApp</a>
                     </div>
                 </div>
-                <a href="<?= url('/blog') ?>" class="btn btn-navy btn-sm" style="border-radius:var(--radius);">← Voltar ao Blog</a>
+                <a href="<?= url('/blog') ?>" class="btn btn-outline-navy btn-sm">← Voltar ao Blog</a>
             </div>
         </div>
     </div>

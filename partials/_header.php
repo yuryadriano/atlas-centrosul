@@ -43,8 +43,13 @@ if (!isset($canonicalUrl)) {
     }
 }
 
+// ── Imagens Institucionais ───────────────────────────────────
+$logoSiteUrl   = imagemSite('img_logo', '/assets/img/logo.png');
+$heroBgUrl     = imagemSite('img_hero_bg', '/assets/img/hero-bg.jpg');
+$manifestoBgUrl = imagemSite('img_manifesto_bg', '/assets/img/manifesto-bg.jpg');
+
 // ── Open Graph Image ─────────────────────────────────────────
-$fallbackOgImage = $dominioBase . '/assets/img/logo.png';
+$fallbackOgImage = str_starts_with($logoSiteUrl, 'http') ? $logoSiteUrl : ($dominioBase . '/' . ltrim(preg_replace('#^/atlas#', '', parse_url($logoSiteUrl, PHP_URL_PATH) ?? $logoSiteUrl), '/'));
 $ogImageFinal = $fallbackOgImage;
 
 if (!empty($ogImage)) {
@@ -55,6 +60,8 @@ if (!empty($ogImage)) {
         $ogImageFinal = $dominioBase . '/' . ltrim($imgClean, '/');
     }
 }
+
+$siteNomeHeader = config('site_nome', 'Atlas Centro Sul');
 ?>
 <!DOCTYPE html>
 <html lang="pt">
@@ -63,14 +70,22 @@ if (!empty($ogImage)) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="<?= htmlspecialchars($metaDesc ?? $sloganGlobal . ' — ' . config('empresa_nome')) ?>">
     <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl) ?>">
-    <meta property="og:title" content="<?= htmlspecialchars($pageTitle ?? config('site_nome', 'Atlas Centro Sul')) ?>">
+    <link rel="icon" type="image/png" href="<?= htmlspecialchars($logoSiteUrl) ?>">
+    <link rel="apple-touch-icon" href="<?= htmlspecialchars($logoSiteUrl) ?>">
+    <meta property="og:title" content="<?= htmlspecialchars($pageTitle ?? $siteNomeHeader) ?>">
     <meta property="og:description" content="<?= htmlspecialchars($metaDesc ?? config('sobre_resumo', '')) ?>">
     <meta property="og:type" content="<?= htmlspecialchars($ogType ?? 'website') ?>">
     <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl) ?>">
     <meta property="og:image" content="<?= htmlspecialchars($ogImageFinal) ?>">
-    <title><?= htmlspecialchars(($pageTitle ?? '') ? $pageTitle . ' — ' . config('site_nome', 'Atlas Centro Sul') : config('site_nome', 'Atlas Centro Sul') . ' — ' . $sloganGlobal) ?></title>
+    <title><?= htmlspecialchars(($pageTitle ?? '') ? $pageTitle . ' — ' . $siteNomeHeader : $siteNomeHeader . ' — ' . $sloganGlobal) ?></title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="<?= url('/assets/css/style.css') ?>?v=<?= time() ?>">
+    <link rel="stylesheet" href="<?= assetUrl('/assets/css/style.css') ?>">
+    <style>
+        :root {
+            --img-hero-bg: url('<?= htmlspecialchars($heroBgUrl, ENT_QUOTES) ?>');
+            --img-manifesto-bg: url('<?= htmlspecialchars($manifestoBgUrl, ENT_QUOTES) ?>');
+        }
+    </style>
     <?= $extraHead ?? '' ?>
 </head>
 <body>
@@ -79,9 +94,9 @@ if (!empty($ogImage)) {
     <div class="nav-inner">
         <!-- Logo -->
         <a href="<?= url('/') ?>" class="nav-logo">
-            <img src="<?= url('/assets/img/logo.png') ?>" alt="Atlas Centro Sul">
+            <img src="<?= htmlspecialchars($logoSiteUrl) ?>" alt="<?= htmlspecialchars($siteNomeHeader) ?>">
             <div class="nav-logo-text">
-                <strong>Atlas Centro Sul</strong>
+                <strong><?= htmlspecialchars($siteNomeHeader) ?></strong>
                 <span>Comércio & Serviços</span>
             </div>
         </a>
@@ -93,10 +108,10 @@ if (!empty($ogImage)) {
             <li class="nav-dropdown">
                 <a href="#" class="<?= navAtivo('servicos') ?>">Serviços ▾</a>
                 <div class="dropdown-menu">
-                    <a href="<?= url('/servicos/energia-industria') ?>">⚙️ Energia & Indústria</a>
-                    <a href="<?= url('/servicos/saude-bem-estar') ?>">🏥 Saúde & Bem-Estar</a>
-                    <a href="<?= url('/servicos/agronegocio') ?>">🌾 Agronegócio</a>
-                    <a href="<?= url('/servicos/comercio-investimentos') ?>">🏢 Comércio & Investimentos</a>
+                    <a href="<?= url('/servicos/energia-industria') ?>"><?= htmlspecialchars(iconeCategoria('energia-industria') . ' ' . labelCategoria('energia-industria')) ?></a>
+                    <a href="<?= url('/servicos/saude-bem-estar') ?>"><?= htmlspecialchars(iconeCategoria('saude-bem-estar') . ' ' . labelCategoria('saude-bem-estar')) ?></a>
+                    <a href="<?= url('/servicos/agronegocio') ?>"><?= htmlspecialchars(iconeCategoria('agronegocio') . ' ' . labelCategoria('agronegocio')) ?></a>
+                    <a href="<?= url('/servicos/comercio-investimentos') ?>"><?= htmlspecialchars(iconeCategoria('comercio-investimentos') . ' ' . labelCategoria('comercio-investimentos')) ?></a>
                 </div>
             </li>
             <li><a href="<?= url('/blog') ?>" class="<?= navAtivo('blog') ?>">Blog</a></li>

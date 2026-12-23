@@ -21,6 +21,115 @@ $defaultS1 = trim($partesSlogan[0] ?? 'Uma Marca');
 $defaultS2 = trim($partesSlogan[1] ?? 'Múltiplas Soluções.');
 
 $novasConfigs = [
+    'site_nome' => [
+        'valor' => 'Atlas Centro Sul',
+        'label' => 'Nome do Site'
+    ],
+    'empresa_nome' => [
+        'valor' => 'Atlas Centro Sul — Comércio e Serviços, Lda',
+        'label' => 'Nome Legal da Empresa'
+    ],
+    'morada' => [
+        'valor' => 'Bairro São João, Rua Principal, junto à Escola 103, Huambo',
+        'label' => 'Morada'
+    ],
+    'municipio' => [
+        'valor' => 'Município de Huambo',
+        'label' => 'Município'
+    ],
+    'provincia' => [
+        'valor' => 'Província de Huambo',
+        'label' => 'Província'
+    ],
+    'pais' => [
+        'valor' => 'Angola',
+        'label' => 'País'
+    ],
+    'email_geral' => [
+        'valor' => 'geral@atlascentrosul.ao',
+        'label' => 'Email Geral'
+    ],
+    'email_comercial' => [
+        'valor' => 'comercial@atlascentrosul.ao',
+        'label' => 'Email Comercial'
+    ],
+    'email_tecnico' => [
+        'valor' => 'tecnico@atlascentrosul.ao',
+        'label' => 'Email Técnico'
+    ],
+    'telefone_1' => [
+        'valor' => '+244 9XX XXX XXX',
+        'label' => 'Telefone 1'
+    ],
+    'telefone_2' => [
+        'valor' => '+244 9XX XXX XXX',
+        'label' => 'Telefone 2'
+    ],
+    'whatsapp' => [
+        'valor' => '+244 9XX XXX XXX',
+        'label' => 'WhatsApp'
+    ],
+    'facebook' => [
+        'valor' => 'https://facebook.com/atlascentrosul',
+        'label' => 'Facebook'
+    ],
+    'instagram' => [
+        'valor' => 'https://instagram.com/atlascentrosul',
+        'label' => 'Instagram'
+    ],
+    'linkedin' => [
+        'valor' => 'https://linkedin.com/company/atlascentrosul',
+        'label' => 'LinkedIn'
+    ],
+    'youtube' => [
+        'valor' => '',
+        'label' => 'YouTube'
+    ],
+    'sobre_resumo' => [
+        'valor' => 'A Atlas Centro Sul é uma empresa angolana multissectorial sediada em Huambo, dedicada a criar valor em múltiplos setores da economia nacional.',
+        'label' => 'Resumo Sobre Nós'
+    ],
+    'ano_fundacao' => [
+        'valor' => '2025',
+        'label' => 'Ano de Fundação'
+    ],
+    'maps_embed' => [
+        'valor' => '',
+        'label' => 'Google Maps Embed URL'
+    ],
+    // IMAGENS INSTITUCIONAIS
+    'img_logo' => [
+        'valor' => '',
+        'label' => 'Imagem - Logótipo Principal'
+    ],
+    'img_hero_bg' => [
+        'valor' => '',
+        'label' => 'Imagem - Fundo do Banner Principal'
+    ],
+    'img_sobre' => [
+        'valor' => '',
+        'label' => 'Imagem - Secção Quem Somos / Sobre Nós'
+    ],
+    'img_manifesto_bg' => [
+        'valor' => '',
+        'label' => 'Imagem - Fundo do Manifesto'
+    ],
+    'img_pilar_energia' => [
+        'valor' => '',
+        'label' => 'Imagem - Pilar Energia & Indústria'
+    ],
+    'img_pilar_saude' => [
+        'valor' => '',
+        'label' => 'Imagem - Pilar Saúde & Bem-Estar'
+    ],
+    'img_pilar_agro' => [
+        'valor' => '',
+        'label' => 'Imagem - Pilar Agronegócio'
+    ],
+    'img_pilar_comercio' => [
+        'valor' => '',
+        'label' => 'Imagem - Pilar Comércio & Investimentos'
+    ],
     'site_slogan_1' => [
         'valor' => $defaultS1 ?: 'Uma Marca',
         'label' => 'Slogan - Linha 1'
@@ -42,7 +151,7 @@ $novasConfigs = [
         'label' => 'Valores da Empresa'
     ],
     'sobre_texto' => [
-        'valor' => 'A Atlas Centro Sul é uma empresa angolana multissectorial sediada em Huambo, dedicada a criar valor em múltiplos setores da economy nacional: indústria, energia, saúde, agronegócio e comércio.',
+        'valor' => 'A Atlas Centro Sul é uma empresa angolana multissectorial sediada em Huambo, dedicada a criar valor em múltiplos setores da economia nacional: indústria, energia, saúde, agronegócio e comércio.',
         'label' => 'Texto Detalhado Sobre Nós'
     ],
     'gerente_1_nome' => [
@@ -305,7 +414,64 @@ foreach ($novasConfigs as $chave => $info) {
     }
 }
 
+$imagensInstitucionais = [
+    'img_logo' => [
+        'titulo'   => 'Logótipo Principal',
+        'fallback' => '/assets/img/logo.png',
+        'dica'     => 'PNG transparente recomendado · máx. 5MB (usado no cabeçalho, rodapé, login e favicon)',
+        'contain'  => true,
+    ],
+    'img_hero_bg' => [
+        'titulo'   => 'Banner Principal (Hero)',
+        'fallback' => '/assets/img/hero-bg.jpg',
+        'dica'     => '1920×1080 px (horizontal) · JPG/WebP recomendado',
+        'contain'  => false,
+    ],
+    'img_sobre' => [
+        'titulo'   => 'Foto "Quem Somos" & "Sobre Nós"',
+        'fallback' => '/assets/img/sobre-institucional.jpg',
+        'dica'     => '1200×900 px · JPG/WebP recomendado',
+        'contain'  => false,
+    ],
+    'img_manifesto_bg' => [
+        'titulo'   => 'Fundo da Secção Manifesto',
+        'fallback' => '/assets/img/manifesto-bg.jpg',
+        'dica'     => '1920×800 px (horizontal) · JPG/WebP recomendado',
+        'contain'  => false,
+    ],
+    'img_pilar_energia' => [
+        'titulo'   => 'Pilar 01 — Energia & Indústria',
+        'fallback' => '/assets/img/setor-energia.jpg',
+        'dica'     => '900×540 px · JPG/WebP recomendado',
+        'contain'  => false,
+    ],
+    'img_pilar_saude' => [
+        'titulo'   => 'Pilar 02 — Saúde & Bem-Estar',
+        'fallback' => '/assets/img/setor-saude.jpg',
+        'dica'     => '900×540 px · JPG/WebP recomendado',
+        'contain'  => false,
+    ],
+    'img_pilar_agro' => [
+        'titulo'   => 'Pilar 03 — Agronegócio',
+        'fallback' => '/assets/img/setor-agro.jpg',
+        'dica'     => '900×540 px · JPG/WebP recomendado',
+        'contain'  => false,
+    ],
+    'img_pilar_comercio' => [
+        'titulo'   => 'Pilar 04 — Comércio & Investimentos',
+        'fallback' => '/assets/img/setor-comercio.jpg',
+        'dica'     => '900×540 px · JPG/WebP recomendado',
+        'contain'  => false,
+    ],
+];
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!verificarCSRFPost()) {
+        flashMensagem('danger', 'Pedido inválido (sessão expirada). Recarregue a página e tente novamente.');
+        header('Location: ' . base_path() . '/admin/configuracoes.php');
+        exit;
+    }
+
     $campos = [
         'site_nome','site_slogan_1','site_slogan_2','empresa_nome','empresa_nif','morada','municipio','provincia','pais',
         'email_geral','email_comercial','email_tecnico','telefone_1','telefone_2','whatsapp',
@@ -326,20 +492,58 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'servico_agronegocio_titulo', 'servico_agronegocio_icone', 'servico_agronegocio_desc', 'servico_agronegocio_intro', 'servico_agronegocio_gradiente', 'servico_agronegocio_servicos', 'servico_agronegocio_vantagens',
         'servico_comercio_investimentos_titulo', 'servico_comercio_investimentos_icone', 'servico_comercio_investimentos_desc', 'servico_comercio_investimentos_intro', 'servico_comercio_investimentos_gradiente', 'servico_comercio_investimentos_servicos', 'servico_comercio_investimentos_vantagens'
     ];
-    $stmt = $pdo->prepare("UPDATE configuracoes SET valor = :valor WHERE chave = :chave");
+    $stmt = $pdo->prepare("INSERT INTO configuracoes (chave, valor, label) VALUES (:chave, :valor, :label) ON DUPLICATE KEY UPDATE valor = VALUES(valor)");
     foreach ($campos as $campo) {
         if (isset($_POST[$campo])) {
-            $stmt->execute([':valor' => trim($_POST[$campo]), ':chave' => $campo]);
+            $valor = trim($_POST[$campo]);
+            if ($campo === 'video_homepage' && $valor !== '') {
+                $valor = normalizarVideoEmbed($valor);
+            }
+            $label = $novasConfigs[$campo]['label'] ?? $campo;
+            $stmt->execute([':chave' => $campo, ':valor' => $valor, ':label' => $label]);
         }
     }
-    
+
     // Atualizar site_slogan para retrocompatibilidade
     $s1 = trim($_POST['site_slogan_1'] ?? '');
     $s2 = trim($_POST['site_slogan_2'] ?? '');
     $sloganConcatenado = $s1 . ($s2 ? ', ' . $s2 : '');
-    $stmt->execute([':valor' => $sloganConcatenado, ':chave' => 'site_slogan']);
-    
-    flashMensagem('success', 'Configurações guardadas com sucesso!');
+    $stmt->execute([':chave' => 'site_slogan', ':valor' => $sloganConcatenado, ':label' => 'Slogan']);
+
+    // Upload / restauro de imagens institucionais
+    $errosImagens = [];
+    foreach ($imagensInstitucionais as $imgKey => $meta) {
+        $stmtAtual = $pdo->prepare("SELECT valor FROM configuracoes WHERE chave = :chave LIMIT 1");
+        $stmtAtual->execute([':chave' => $imgKey]);
+        $valorAtual = (string)($stmtAtual->fetchColumn() ?: '');
+
+        if (!empty($_POST['restaurar_' . $imgKey])) {
+            if ($valorAtual !== '') {
+                apagarUpload($valorAtual);
+            }
+            $stmt->execute([':chave' => $imgKey, ':valor' => '', ':label' => $novasConfigs[$imgKey]['label'] ?? $imgKey]);
+            continue;
+        }
+
+        if (!empty($_FILES[$imgKey]['name'])) {
+            $novoCaminho = uploadImagem($_FILES[$imgKey], 'site');
+            if ($novoCaminho) {
+                if ($valorAtual !== '' && $valorAtual !== $novoCaminho) {
+                    apagarUpload($valorAtual);
+                }
+                $stmt->execute([':chave' => $imgKey, ':valor' => $novoCaminho, ':label' => $novasConfigs[$imgKey]['label'] ?? $imgKey]);
+            } else {
+                $errosImagens[] = $meta['titulo'] . ' (use JPG, PNG, WebP ou GIF até 5MB).';
+            }
+        }
+    }
+
+    configRefresh();
+    if (!empty($errosImagens)) {
+        flashMensagem('warning', 'Definições guardadas, mas algumas imagens não puderam ser enviadas: ' . implode(' ', $errosImagens));
+    } else {
+        flashMensagem('success', 'Configurações guardadas com sucesso!');
+    }
     header('Location: ' . base_path() . '/admin/configuracoes.php');
     exit;
 }
@@ -361,9 +565,10 @@ function cfgVal(array $c, string $key): string {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Configurações — Atlas Centro Sul Admin</title>
+    <link rel="icon" type="image/png" href="<?= htmlspecialchars(imagemSite('img_logo', '/assets/img/logo.png')) ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= base_path() ?>/assets/css/admin.css">
+    <link rel="stylesheet" href="<?= assetUrl('/assets/css/admin.css') ?>">
     <style>
         /* Estilo das Abas Premium */
         .tabs-nav {
@@ -467,6 +672,7 @@ function cfgVal(array $c, string $key): string {
         <!-- Navegação de Abas -->
         <div class="tabs-nav">
             <button type="button" class="tab-btn active" onclick="changeTab('tab-geral')">🏢 Geral & Banner</button>
+            <button type="button" class="tab-btn" onclick="changeTab('tab-imagens')">🖼️ Imagens do Site</button>
             <button type="button" class="tab-btn" onclick="changeTab('tab-identidade')">🎯 Quem Somos / Identidade</button>
             <button type="button" class="tab-btn" onclick="changeTab('tab-gerencia')">👥 Gerência & Sócios</button>
             <button type="button" class="tab-btn" onclick="changeTab('tab-manifesto')">🏡 Cultura & Manifesto</button>
@@ -476,7 +682,8 @@ function cfgVal(array $c, string $key): string {
             <button type="button" class="tab-btn" onclick="changeTab('tab-servicos-detalhe')">🛠️ Páginas de Serviços</button>
         </div>
 
-        <form method="POST" action="">
+        <form method="POST" action="" enctype="multipart/form-data" id="configForm">
+            <?= campoCSRF() ?>
             <!-- ABAS DE CONTEÚDO -->
 
             <!-- ABA 1: GERAL E BANNER -->
@@ -525,6 +732,47 @@ function cfgVal(array $c, string $key): string {
                             <label>Subtítulo do Banner Principal</label>
                             <textarea name="hero_subtitulo" class="form-control" rows="2"><?= cfgVal($configs,'hero_subtitulo') ?></textarea>
                             <p class="form-hint">Exibido na página inicial abaixo do slogan principal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA NOVA: IMAGENS INSTITUCIONAIS -->
+            <div id="tab-imagens" class="tab-content">
+                <div class="card">
+                    <div class="card-header"><h2>🖼️ Imagens Institucionais do Site</h2></div>
+                    <div class="card-body">
+                        <p class="form-hint" style="margin-bottom:20px;">
+                            Substitua facilmente o logótipo, banner principal, fotos institucionais e imagens dos 4 pilares. Formatos aceites: JPG, PNG, WebP ou GIF (máx. 5MB). Clique em <strong>"Guardar Todas as Alterações"</strong> no fundo da página após selecionar os ficheiros.
+                        </p>
+                        <div class="site-images-grid">
+                            <?php foreach ($imagensInstitucionais as $imgKey => $meta):
+                                $valorCustom = trim($configs[$imgKey]['valor'] ?? '');
+                                $temCustom   = $valorCustom !== '';
+                                $previewSrc  = imagemSite($imgKey, $meta['fallback']);
+                            ?>
+                            <div class="site-image-card">
+                                <div class="site-image-preview <?= $meta['contain'] ? 'contain' : '' ?>">
+                                    <img src="<?= htmlspecialchars($previewSrc) ?>" alt="<?= htmlspecialchars($meta['titulo']) ?>">
+                                    <span class="badge <?= $temCustom ? 'badge-gold' : 'badge-navy' ?>" style="position:absolute;top:10px;left:10px;background:<?= $temCustom ? 'var(--gold)' : 'rgba(255,255,255,.92)' ?>;color:var(--navy-dark);">
+                                        <?= $temCustom ? 'Personalizada' : 'Padrão' ?>
+                                    </span>
+                                </div>
+                                <div class="site-image-body">
+                                    <label for="<?= $imgKey ?>" style="font-size:14px;font-weight:700;color:var(--navy);display:block;margin-bottom:8px;">
+                                        <?= htmlspecialchars($meta['titulo']) ?>
+                                    </label>
+                                    <input type="file" id="<?= $imgKey ?>" name="<?= $imgKey ?>" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif">
+                                    <p class="form-hint"><?= htmlspecialchars($meta['dica']) ?></p>
+                                    <?php if ($temCustom): ?>
+                                    <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--danger);font-weight:600;cursor:pointer;">
+                                        <input type="checkbox" name="restaurar_<?= $imgKey ?>" value="1" style="accent-color:var(--danger);">
+                                        Restaurar imagem padrão
+                                    </label>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                            <?php endforeach; ?>
                         </div>
                     </div>
                 </div>
@@ -1119,39 +1367,44 @@ function initDynamicList(containerId, inputName, currentValue) {
         items.forEach((item, index) => {
             const row = document.createElement('div');
             row.className = 'dynamic-list-row';
-            row.style = 'display: flex; gap: 12px; margin-bottom: 12px; align-items: stretch; background: var(--off-white); padding: 12px; border-radius: var(--radius); border: 1px solid var(--gray-200);';
             row.innerHTML = `
-                <div style="flex: 0 0 80px;">
-                    <label style="font-size: 11px; font-weight: 700; display: block; margin-bottom: 4px; color: var(--gray-500);">Ícone</label>
-                    <input type="text" placeholder="Emoji" value="${item.icone || ''}" class="form-control list-icon" style="text-align: center; font-size: 18px; height: 38px;">
+                <div>
+                    <label>Ícone</label>
+                    <input type="text" placeholder="Emoji" class="form-control list-icon" style="text-align: center; font-size: 18px; height: 38px;">
                 </div>
-                <div style="flex: 1;">
-                    <label style="font-size: 11px; font-weight: 700; display: block; margin-bottom: 4px; color: var(--gray-500);">Título</label>
-                    <input type="text" placeholder="Título" value="${item.titulo || ''}" class="form-control list-title" style="height: 38px;">
+                <div>
+                    <label>Título</label>
+                    <input type="text" placeholder="Título" class="form-control list-title" style="height: 38px;">
                 </div>
-                <div style="flex: 2;">
-                    <label style="font-size: 11px; font-weight: 700; display: block; margin-bottom: 4px; color: var(--gray-500);">Descrição</label>
-                    <textarea placeholder="Descrição..." class="form-control list-desc" rows="1" style="resize: vertical; min-height: 38px; padding: 8px 12px;">${item.desc || ''}</textarea>
+                <div>
+                    <label>Descrição</label>
+                    <textarea placeholder="Descrição..." class="form-control list-desc" rows="1" style="resize: vertical; min-height: 38px; padding: 8px 12px;"></textarea>
                 </div>
-                <div style="display: flex; align-items: flex-end;">
-                    <button type="button" class="btn btn-danger remove-btn" style="height: 38px; padding: 0 16px; font-size: 14px; font-weight: bold; border-radius: var(--radius);">❌</button>
+                <div class="dynamic-list-actions">
+                    <button type="button" class="btn btn-danger remove-btn" style="height: 38px; padding: 0 14px; font-size: 13px;" title="Remover">🗑️</button>
                 </div>
             `;
-            
-            // Eventos
-            row.querySelector('.list-icon').addEventListener('input', (e) => { items[index].icone = e.target.value; update(); });
-            row.querySelector('.list-title').addEventListener('input', (e) => { items[index].titulo = e.target.value; update(); });
-            row.querySelector('.list-desc').addEventListener('input', (e) => { items[index].desc = e.target.value; update(); });
+
+            const iconEl  = row.querySelector('.list-icon');
+            const titleEl = row.querySelector('.list-title');
+            const descEl  = row.querySelector('.list-desc');
+            iconEl.value  = item.icone || '';
+            titleEl.value = item.titulo || '';
+            descEl.value  = item.desc || '';
+
+            iconEl.addEventListener('input', (e) => { items[index].icone = e.target.value; update(); });
+            titleEl.addEventListener('input', (e) => { items[index].titulo = e.target.value; update(); });
+            descEl.addEventListener('input', (e) => { items[index].desc = e.target.value; update(); });
             row.querySelector('.remove-btn').addEventListener('click', () => { items.splice(index, 1); render(); update(); });
-            
+
             container.appendChild(row);
         });
 
         // Botão de Adicionar
         const addBtn = document.createElement('button');
         addBtn.type = 'button';
-        addBtn.className = 'btn btn-navy btn-sm';
-        addBtn.style = 'margin-top: 8px; border-radius: var(--radius); padding: 8px 16px;';
+        addBtn.className = 'btn btn-primary btn-sm';
+        addBtn.style.marginTop = '8px';
         addBtn.innerHTML = '➕ Adicionar Novo Item';
         addBtn.addEventListener('click', () => {
             items.push({ icone: '📌', titulo: '', desc: '' });
@@ -1204,6 +1457,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initDynamicList('dynamic-list-servicos-comercio', 'servico_comercio_investimentos_servicos', <?= json_encode(config('servico_comercio_investimentos_servicos'), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>);
     initDynamicList('dynamic-list-vantagens-comercio', 'servico_comercio_investimentos_vantagens', <?= json_encode(config('servico_comercio_investimentos_vantagens'), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>);
+
+    // Se um campo inválido estiver numa aba escondida, abrir automaticamente essa aba/sub-aba
+    const configForm = document.getElementById('configForm');
+    if (configForm) {
+        let abrindoAbaErro = false;
+        configForm.addEventListener('invalid', function(e) {
+            if (abrindoAbaErro) return;
+            abrindoAbaErro = true;
+            const field = e.target;
+            const tab = field.closest('.tab-content');
+            if (tab && tab.id) changeTab(tab.id);
+            const subTab = field.closest('.subtab-content');
+            if (subTab && subTab.id) changeSubTab(subTab.id);
+            setTimeout(() => { field.focus(); abrindoAbaErro = false; }, 50);
+        }, true);
+    }
 });
 </script>
 </body>

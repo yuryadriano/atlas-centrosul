@@ -14,16 +14,31 @@ if (estaAutenticado()) {
 $erro = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = trim($_POST['email'] ?? '');
-    $senha = $_POST['senha'] ?? '';
-
-    if (empty($email) || empty($senha)) {
-        $erro = 'Por favor, preencha todos os campos.';
-    } elseif (!login($email, $senha)) {
-        $erro = 'Email ou palavra-passe incorretos.';
+    if (!verificarCSRFPost()) {
+        $erro = 'Pedido inválido (sessão expirada). Tente novamente.';
     } else {
-        header('Location: ' . base_path() . '/admin/dashboard.php');
-        exit;
+        $bloqueio = loginBloqueado();
+        if ($bloqueio > 0) {
+            $minutos = (int)ceil($bloqueio / 60);
+            $erro = "Demasiadas tentativas falhadas. Aguarde {$minutos} minuto(s) e tente novamente.";
+        } else {
+            $email = trim($_POST['email'] ?? '');
+            $senha = $_POST['senha'] ?? '';
+
+            if (empty($email) || empty($senha)) {
+                $erro = 'Por favor, preencha todos os campos.';
+            } elseif (!login($email, $senha)) {
+                $restante = loginBloqueado();
+                if ($restante > 0) {
+                    $erro = 'Demasiadas tentativas falhadas. Aguarde 5 minutos antes de tentar novamente.';
+                } else {
+                    $erro = 'Email ou palavra-passe incorretos.';
+                }
+            } else {
+                header('Location: ' . base_path() . '/admin/dashboard.php');
+                exit;
+            }
+        }
     }
 }
 ?>
@@ -33,9 +48,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login — Atlas Centro Sul Admin</title>
+    <link rel="icon" type="image/png" href="<?= htmlspecialchars(imagemSite('img_logo', '/assets/img/logo.png')) ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= base_path() ?>/assets/css/admin.css">
+    <link rel="stylesheet" href="<?= assetUrl('/assets/css/admin.css') ?>">
     <style>
         body { display: block; }
         .login-page { display: flex; }
@@ -45,8 +61,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <div class="login-page">
     <div class="login-box">
         <div class="login-logo">
-            <img src="<?= base_path() ?>/assets/img/logo.png" alt="Atlas Centro Sul">
-            <h1>Atlas Centro Sul</h1>
+            <img src="<?= htmlspecialchars(imagemSite('img_logo', '/assets/img/logo.png')) ?>" alt="Atlas Centro Sul">
+            <h1><?= htmlspecialchars(config('site_nome', 'Atlas Centro Sul')) ?></h1>
             <p>Painel de Administração</p>
         </div>
 
@@ -57,6 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <form method="POST" action="">
+            <?= campoCSRF() ?>
             <div class="form-group">
                 <label for="email">Endereço de Email</label>
                 <input
@@ -90,7 +107,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
 
         <p style="text-align:center;margin-top:24px;font-size:12px;color:#8892A4;">
-            Atlas Centro Sul — Comércio e Serviços, Lda<br>
+            <?= htmlspecialchars(config('empresa_nome', 'Atlas Centro Sul — Comércio e Serviços, Lda')) ?><br>
             © <?= date('Y') ?> · Todos os direitos reservados
         </p>
     </div>

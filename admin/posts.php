@@ -9,28 +9,38 @@ protegerRota();
 $pdo   = getDB();
 $flash = obterFlash();
 
-// Eliminar post
-if (isset($_GET['eliminar']) && is_numeric($_GET['eliminar'])) {
-    $stmt = $pdo->prepare("DELETE FROM posts WHERE id = :id");
-    $stmt->execute([':id' => (int)$_GET['eliminar']]);
-    flashMensagem('success', 'Post eliminado com sucesso.');
-    header('Location: ' . base_path() . '/admin/posts.php');
-    exit;
-}
+// Ações via POST com CSRF
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!verificarCSRFPost()) {
+        flashMensagem('danger', 'Pedido inválido (sessão expirada). Tente novamente.');
+        header('Location: ' . base_path() . '/admin/posts.php');
+        exit;
+    }
+    $acao   = $_POST['acao'] ?? '';
+    $postId = isset($_POST['id']) && is_numeric($_POST['id']) ? (int)$_POST['id'] : 0;
 
-// Alternar publicado/rascunho
-if (isset($_GET['toggle']) && is_numeric($_GET['toggle'])) {
-    $stmt = $pdo->prepare("UPDATE posts SET publicado = NOT publicado WHERE id = :id");
-    $stmt->execute([':id' => (int)$_GET['toggle']]);
+    if ($postId > 0 && $acao === 'eliminar') {
+        $stmtImg = $pdo->prepare("SELECT imagem_destaque FROM posts WHERE id = :id LIMIT 1");
+        $stmtImg->execute([':id' => $postId]);
+        $row = $stmtImg->fetch();
+        $pdo->prepare("DELETE FROM posts WHERE id = :id")->execute([':id' => $postId]);
+        if ($row && !empty($row['imagem_destaque'])) {
+            apagarUpload($row['imagem_destaque']);
+        }
+        flashMensagem('success', 'Post eliminado com sucesso.');
+    } elseif ($postId > 0 && $acao === 'toggle') {
+        $pdo->prepare("UPDATE posts SET publicado = NOT publicado WHERE id = :id")->execute([':id' => $postId]);
+        flashMensagem('success', 'Estado de publicação atualizado.');
+    }
     header('Location: ' . base_path() . '/admin/posts.php');
     exit;
 }
 
 // Paginação
-$porPagina   = 10;
+$porPagina    = 10;
 $paginaActual = max(1, (int)($_GET['p'] ?? 1));
-$search      = sanitizar($_GET['q'] ?? '');
-$categoria   = sanitizar($_GET['cat'] ?? '');
+$search       = sanitizar($_GET['q'] ?? '');
+$categoria    = sanitizar($_GET['cat'] ?? '');
 
 $where  = "WHERE 1=1";
 $params = [];
@@ -67,9 +77,10 @@ $categorias = ['energia-industria','saude-bem-estar','agronegocio','comercio-inv
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog & Notícias — Atlas Centro Sul Admin</title>
+    <link rel="icon" type="image/png" href="<?= htmlspecialchars(imagemSite('img_logo', '/assets/img/logo.png')) ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= base_path() ?>/assets/css/admin.css">
+    <link rel="stylesheet" href="<?= assetUrl('/assets/css/admin.css') ?>">
 </head>
 <body>
 <?php include __DIR__ . '/_sidebar.php'; ?>
@@ -83,20 +94,20 @@ $categorias = ['energia-industria','saude-bem-estar','agronegocio','comercio-inv
 
     <main class="content">
         <?php if ($flash): ?>
-        <div class="alert alert-<?= $flash['tipo'] ?>"><?= htmlspecialchars($flash['mensagem']) ?></div>
+        <div class="alert alert-<?= htmlspecialchars($flash['tipo']) ?>"><?= htmlspecialchars($flash['mensagem']) ?></div>
         <?php endif; ?>
 
         <!-- Filtros -->
-        <form method="GET" action="" style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
-            <div class="search-box" style="flex:1;min-width:200px;">
+        <form method="GET" action="" class="filter-bar">
+            <div class="search-box">
                 <span class="search-icon">🔍</span>
                 <input type="text" name="q" placeholder="Pesquisar posts..." value="<?= htmlspecialchars($search) ?>">
             </div>
-            <select name="cat" class="form-control" style="width:220px;">
+            <select name="cat" class="form-control filter-select">
                 <option value="">Todas as categorias</option>
                 <?php foreach ($categorias as $cat): ?>
                 <option value="<?= $cat ?>" <?= $categoria === $cat ? 'selected' : '' ?>>
-                    <?= labelCategoria($cat) ?>
+                    <?= htmlspecialchars(labelCategoria($cat)) ?>
                 </option>
                 <?php endforeach; ?>
             </select>
@@ -144,26 +155,34 @@ $categorias = ['energia-industria','saude-bem-estar','agronegocio','comercio-inv
                                 <?php endif; ?>
                             </td>
                             <td>
-                                <span class="badge badge-navy"><?= labelCategoria($post['categoria']) ?></span>
+                                <span class="badge badge-navy"><?= htmlspecialchars(labelCategoria($post['categoria'])) ?></span>
                             </td>
                             <td>
-                                <a href="<?= base_path() ?>/admin/posts.php?toggle=<?= $post['id'] ?>" title="Clique para alternar">
-                                    <?php if ($post['publicado']): ?>
-                                        <span class="badge badge-success">✓ Publicado</span>
-                                    <?php else: ?>
-                                        <span class="badge badge-warning">○ Rascunho</span>
-                                    <?php endif; ?>
-                                </a>
+                                <form method="POST" action="" style="display:inline;">
+                                    <?= campoCSRF() ?>
+                                    <input type="hidden" name="acao" value="toggle">
+                                    <input type="hidden" name="id" value="<?= (int)$post['id'] ?>">
+                                    <button type="submit" title="Clique para alternar" style="background:none;border:none;cursor:pointer;padding:0;">
+                                        <?php if ($post['publicado']): ?>
+                                            <span class="badge badge-success">✓ Publicado</span>
+                                        <?php else: ?>
+                                            <span class="badge badge-warning">○ Rascunho</span>
+                                        <?php endif; ?>
+                                    </button>
+                                </form>
                             </td>
                             <td style="font-size:13px;color:var(--gray-500);white-space:nowrap;">
                                 <?= formatarData($post['criado_em']) ?>
                             </td>
                             <td>
-                                <div style="display:flex;gap:6px;">
+                                <div style="display:flex;gap:6px;align-items:center;">
                                     <a href="<?= base_path() ?>/admin/post_form.php?id=<?= $post['id'] ?>" class="btn btn-outline btn-sm">✏️ Editar</a>
-                                    <a href="<?= base_path() ?>/admin/posts.php?eliminar=<?= $post['id'] ?>"
-                                       class="btn btn-danger btn-sm"
-                                       onclick="return confirm('Eliminar este post permanentemente?')">🗑️</a>
+                                    <form method="POST" action="" style="display:inline;" onsubmit="return confirm('Eliminar este post permanentemente?')">
+                                        <?= campoCSRF() ?>
+                                        <input type="hidden" name="acao" value="eliminar">
+                                        <input type="hidden" name="id" value="<?= (int)$post['id'] ?>">
+                                        <button type="submit" class="btn btn-danger btn-sm" aria-label="Eliminar">🗑️</button>
+                                    </form>
                                 </div>
                             </td>
                         </tr>
@@ -177,17 +196,17 @@ $categorias = ['energia-industria','saude-bem-estar','agronegocio','comercio-inv
             <div style="padding:16px;border-top:1px solid var(--gray-100);">
                 <div class="pagination">
                     <?php if ($pag['tem_anterior']): ?>
-                        <a href="?p=<?= $paginaActual - 1 ?>&q=<?= urlencode($search) ?>&cat=<?= $categoria ?>">← Anterior</a>
+                        <a href="?p=<?= $paginaActual - 1 ?>&q=<?= urlencode($search) ?>&cat=<?= urlencode($categoria) ?>">← Anterior</a>
                     <?php endif; ?>
                     <?php for ($i = 1; $i <= $pag['total_paginas']; $i++): ?>
                         <?php if ($i === $paginaActual): ?>
                             <span class="ativo"><?= $i ?></span>
                         <?php else: ?>
-                            <a href="?p=<?= $i ?>&q=<?= urlencode($search) ?>&cat=<?= $categoria ?>"><?= $i ?></a>
+                            <a href="?p=<?= $i ?>&q=<?= urlencode($search) ?>&cat=<?= urlencode($categoria) ?>"><?= $i ?></a>
                         <?php endif; ?>
                     <?php endfor; ?>
                     <?php if ($pag['tem_proximo']): ?>
-                        <a href="?p=<?= $paginaActual + 1 ?>&q=<?= urlencode($search) ?>&cat=<?= $categoria ?>">Próximo →</a>
+                        <a href="?p=<?= $paginaActual + 1 ?>&q=<?= urlencode($search) ?>&cat=<?= urlencode($categoria) ?>">Próximo →</a>
                     <?php endif; ?>
                 </div>
             </div>

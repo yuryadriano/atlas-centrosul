@@ -9,30 +9,48 @@ protegerRota();
 $pdo   = getDB();
 $flash = obterFlash();
 
-// Eliminar
-if (isset($_GET['eliminar']) && is_numeric($_GET['eliminar'])) {
-    $item = $pdo->prepare("SELECT url_ou_caminho FROM midia WHERE id = ?")->execute([(int)$_GET['eliminar']]);
-    $pdo->prepare("DELETE FROM midia WHERE id = ?")->execute([(int)$_GET['eliminar']]);
-    flashMensagem('success', 'Item de multimédia eliminado.');
+// Eliminar via POST com CSRF
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['acao'] ?? '') === 'eliminar') {
+    if (!verificarCSRFPost()) {
+        flashMensagem('danger', 'Pedido inválido (sessão expirada). Tente novamente.');
+    } else {
+        $idDel = isset($_POST['id']) && is_numeric($_POST['id']) ? (int)$_POST['id'] : 0;
+        if ($idDel > 0) {
+            $stmtItem = $pdo->prepare("SELECT tipo, url_ou_caminho FROM midia WHERE id = :id LIMIT 1");
+            $stmtItem->execute([':id' => $idDel]);
+            $itemDel = $stmtItem->fetch();
+            $pdo->prepare("DELETE FROM midia WHERE id = :id")->execute([':id' => $idDel]);
+            if ($itemDel && $itemDel['tipo'] === 'foto' && !empty($itemDel['url_ou_caminho'])) {
+                apagarUpload($itemDel['url_ou_caminho']);
+            }
+            flashMensagem('success', 'Item de multimédia eliminado.');
+        }
+    }
     header('Location: ' . base_path() . '/admin/midia.php');
     exit;
 }
 
+// Totais reais por tipo
+$totalTodos  = (int)$pdo->query("SELECT COUNT(*) FROM midia")->fetchColumn();
+$totalFotos  = (int)$pdo->query("SELECT COUNT(*) FROM midia WHERE tipo = 'foto'")->fetchColumn();
+$totalVideos = (int)$pdo->query("SELECT COUNT(*) FROM midia WHERE tipo = 'video'")->fetchColumn();
+
 $filtroTipo = sanitizar($_GET['tipo'] ?? '');
+if (!in_array($filtroTipo, ['foto', 'video'], true)) {
+    $filtroTipo = '';
+}
 $where  = $filtroTipo ? "WHERE tipo = :tipo" : "WHERE 1=1";
 $params = $filtroTipo ? [':tipo' => $filtroTipo] : [];
 
-$total = $pdo->prepare("SELECT COUNT(*) FROM midia $where");
-$total->execute($params);
-$total = (int)$total->fetchColumn();
+$totalFiltered = $filtroTipo === 'foto' ? $totalFotos : ($filtroTipo === 'video' ? $totalVideos : $totalTodos);
 
 $porPagina    = 12;
 $paginaActual = max(1, (int)($_GET['p'] ?? 1));
-$pag          = paginar($total, $porPagina, $paginaActual);
+$pag          = paginar($totalFiltered, $porPagina, $paginaActual);
 
 $params[':limit']  = $porPagina;
 $params[':offset'] = $pag['offset'];
-$stmt = $pdo->prepare("SELECT * FROM midia $where ORDER BY criado_em DESC LIMIT :limit OFFSET :offset");
+$stmt = $pdo->prepare("SELECT * FROM midia $where ORDER BY destaque DESC, criado_em DESC LIMIT :limit OFFSET :offset");
 foreach ($params as $k => $v) {
     $stmt->bindValue($k, $v, is_int($v) ? PDO::PARAM_INT : PDO::PARAM_STR);
 }
@@ -45,9 +63,10 @@ $items = $stmt->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Multimédia — Atlas Centro Sul Admin</title>
+    <link rel="icon" type="image/png" href="<?= htmlspecialchars(imagemSite('img_logo', '/assets/img/logo.png')) ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= base_path() ?>/assets/css/admin.css">
+    <link rel="stylesheet" href="<?= assetUrl('/assets/css/admin.css') ?>">
 </head>
 <body>
 <?php include __DIR__ . '/_sidebar.php'; ?>
@@ -61,14 +80,14 @@ $items = $stmt->fetchAll();
 
     <main class="content">
         <?php if ($flash): ?>
-        <div class="alert alert-<?= $flash['tipo'] ?>"><?= htmlspecialchars($flash['mensagem']) ?></div>
+        <div class="alert alert-<?= htmlspecialchars($flash['tipo']) ?>"><?= htmlspecialchars($flash['mensagem']) ?></div>
         <?php endif; ?>
 
         <!-- Filtros -->
-        <div style="display:flex;gap:12px;margin-bottom:20px;">
-            <a href="<?= base_path() ?>/admin/midia.php" class="btn <?= !$filtroTipo ? 'btn-primary' : 'btn-outline' ?>">Todos (<?= $total ?>)</a>
-            <a href="<?= base_path() ?>/admin/midia.php?tipo=foto" class="btn <?= $filtroTipo === 'foto' ? 'btn-primary' : 'btn-outline' ?>">📷 Fotos</a>
-            <a href="<?= base_path() ?>/admin/midia.php?tipo=video" class="btn <?= $filtroTipo === 'video' ? 'btn-primary' : 'btn-outline' ?>">🎥 Vídeos</a>
+        <div class="filter-bar">
+            <a href="<?= base_path() ?>/admin/midia.php" class="btn <?= !$filtroTipo ? 'btn-primary' : 'btn-outline' ?>">Todos (<?= $totalTodos ?>)</a>
+            <a href="<?= base_path() ?>/admin/midia.php?tipo=foto" class="btn <?= $filtroTipo === 'foto' ? 'btn-primary' : 'btn-outline' ?>">📷 Fotos (<?= $totalFotos ?>)</a>
+            <a href="<?= base_path() ?>/admin/midia.php?tipo=video" class="btn <?= $filtroTipo === 'video' ? 'btn-primary' : 'btn-outline' ?>">🎥 Vídeos (<?= $totalVideos ?>)</a>
         </div>
 
         <?php if (empty($items)): ?>
@@ -87,23 +106,28 @@ $items = $stmt->fetchAll();
             <?php foreach ($items as $item): ?>
             <div class="card" style="overflow:hidden;">
                 <!-- Preview -->
-                <div style="height:160px;background:var(--gray-100);position:relative;overflow:hidden;">
+                <div style="height:170px;background:var(--navy-dark);position:relative;overflow:hidden;">
                     <?php if ($item['tipo'] === 'foto'): ?>
                         <img src="<?= htmlspecialchars(url($item['url_ou_caminho'])) ?>" alt="<?= htmlspecialchars($item['titulo']) ?>"
                              style="width:100%;height:100%;object-fit:cover;">
                     <?php else: ?>
-                        <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--navy-dark);">
-                            <span style="font-size:48px;">▶️</span>
+                        <?php $thumb = youtubeThumbnail($item['url_ou_caminho']); ?>
+                        <?php if ($thumb): ?>
+                            <img src="<?= htmlspecialchars($thumb) ?>" alt="<?= htmlspecialchars($item['titulo']) ?>"
+                                 style="width:100%;height:100%;object-fit:cover;opacity:.85;">
+                        <?php endif; ?>
+                        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,26,53,.35);">
+                            <span style="width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:16px;padding-left:3px;box-shadow:0 6px 20px rgba(0,0,0,.3);">▶</span>
                         </div>
                     <?php endif; ?>
                     <div style="position:absolute;top:8px;right:8px;">
-                        <span class="badge <?= $item['tipo'] === 'foto' ? 'badge-info' : 'badge-gold' ?>">
+                        <span class="badge <?= $item['tipo'] === 'foto' ? 'badge-info' : 'badge-gold' ?>" style="background:rgba(255,255,255,.92);">
                             <?= $item['tipo'] === 'foto' ? '📷 Foto' : '🎥 Vídeo' ?>
                         </span>
                     </div>
                     <?php if ($item['destaque']): ?>
                     <div style="position:absolute;top:8px;left:8px;">
-                        <span class="badge badge-gold">⭐ Destaque</span>
+                        <span class="badge badge-gold" style="background:var(--gold);color:var(--navy-dark);">⭐ Destaque</span>
                     </div>
                     <?php endif; ?>
                 </div>
@@ -114,7 +138,7 @@ $items = $stmt->fetchAll();
                         <?= htmlspecialchars(truncar($item['titulo'], 50)) ?>
                     </h3>
                     <p style="font-size:12px;color:var(--gray-500);margin-bottom:4px;">
-                        <?= labelCategoria($item['categoria']) ?> · <?= formatarData($item['criado_em']) ?>
+                        <?= htmlspecialchars(labelCategoria($item['categoria'])) ?> · <?= formatarData($item['criado_em']) ?>
                     </p>
                     <?php if ($item['descricao']): ?>
                     <p style="font-size:12px;color:var(--gray-700);margin-bottom:12px;">
@@ -123,11 +147,14 @@ $items = $stmt->fetchAll();
                     <?php else: ?>
                     <div style="margin-bottom:12px;"></div>
                     <?php endif; ?>
-                    <div style="display:flex;gap:8px;">
+                    <div style="display:flex;gap:8px;align-items:center;">
                         <a href="<?= base_path() ?>/admin/midia_form.php?id=<?= $item['id'] ?>" class="btn btn-outline btn-sm" style="flex:1;justify-content:center;">✏️ Editar</a>
-                        <a href="<?= base_path() ?>/admin/midia.php?eliminar=<?= $item['id'] ?>"
-                           class="btn btn-danger btn-sm"
-                           onclick="return confirm('Eliminar este item?')">🗑️</a>
+                        <form method="POST" action="" style="display:inline;" onsubmit="return confirm('Eliminar este item?')">
+                            <?= campoCSRF() ?>
+                            <input type="hidden" name="acao" value="eliminar">
+                            <input type="hidden" name="id" value="<?= (int)$item['id'] ?>">
+                            <button type="submit" class="btn btn-danger btn-sm" aria-label="Eliminar">🗑️</button>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -138,13 +165,17 @@ $items = $stmt->fetchAll();
         <?php if ($pag['total_paginas'] > 1): ?>
         <div class="pagination" style="margin-top:28px;">
             <?php if ($pag['tem_anterior']): ?>
-                <a href="?p=<?= $paginaActual - 1 ?>&tipo=<?= $filtroTipo ?>">← Anterior</a>
+                <a href="?p=<?= $paginaActual - 1 ?>&tipo=<?= urlencode($filtroTipo) ?>">← Anterior</a>
             <?php endif; ?>
             <?php for ($i = 1; $i <= $pag['total_paginas']; $i++): ?>
-                <<?= $i === $paginaActual ? 'span class="ativo"' : "a href=\"?p=$i&tipo=$filtroTipo\"" ?>><?= $i ?></<?= $i === $paginaActual ? 'span' : 'a' ?>>
+                <?php if ($i === $paginaActual): ?>
+                    <span class="ativo"><?= $i ?></span>
+                <?php else: ?>
+                    <a href="?p=<?= $i ?>&tipo=<?= urlencode($filtroTipo) ?>"><?= $i ?></a>
+                <?php endif; ?>
             <?php endfor; ?>
             <?php if ($pag['tem_proximo']): ?>
-                <a href="?p=<?= $paginaActual + 1 ?>&tipo=<?= $filtroTipo ?>">Próximo →</a>
+                <a href="?p=<?= $paginaActual + 1 ?>&tipo=<?= urlencode($filtroTipo) ?>">Próximo →</a>
             <?php endif; ?>
         </div>
         <?php endif; ?>

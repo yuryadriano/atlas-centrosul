@@ -1,0 +1,66 @@
+name: Deploy Atlas Centro Sul para Hostinger
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Validar PHP e enviar para Hostinger (FTPS)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Obter código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+
+      - name: Validar sintaxe de todos os ficheiros PHP
+        run: |
+          find . -name '*.php' \
+            -not -path './.git/*' \
+            -not -path './database/*' \
+            -not -path './deploy/*' \
+            -print0 | xargs -0 -n1 php -l
+
+      - name: Enviar alterações para Hostinger via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          protocol: ftps
+          security: loose
+          server-dir: public_html/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            .gemini/**
+            .agents/**
+            .vscode/**
+            .idea/**
+            Dockerfile
+            docker-compose.yml
+            error_log.ini
+            admin/reset.php
+            database/**
+            deploy/**
+            assets/css/style.backup.css
+            app/config.php
+            uploads/galeria/**
+            uploads/posts/**
+            uploads/site/**
+            *.zip
+            *.sql
