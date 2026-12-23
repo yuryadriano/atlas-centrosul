@@ -15,34 +15,28 @@ if (!in_array($filtroCat, $categorias, true)) $filtroCat = '';
 $paginaActual = max(1, (int)($_GET['p'] ?? 1));
 $porPagina    = 12;
 
-// Contagens reais por tipo (respeitando o setor selecionado)
-$whereCount  = "WHERE 1=1";
-$paramsCount = [];
+// Verificar globalmente se existem ambos os tipos (fotos e vídeos)
+$globalFotos  = (int)$pdo->query("SELECT COUNT(*) FROM midia WHERE tipo = 'foto'")->fetchColumn();
+$globalVideos = (int)$pdo->query("SELECT COUNT(*) FROM midia WHERE tipo = 'video'")->fetchColumn();
+$hasFotos     = $globalFotos > 0;
+$hasVideos    = $globalVideos > 0;
+$mostrarAbas  = $hasFotos && $hasVideos;
+
+// Contagem filtrada
+$where  = "WHERE 1=1";
+$params = [];
 if ($filtroCat) {
-    $whereCount .= " AND categoria = :cat";
-    $paramsCount[':cat'] = $filtroCat;
+    $where .= " AND categoria = :cat";
+    $params[':cat'] = $filtroCat;
 }
-$stmtTodos = $pdo->prepare("SELECT COUNT(*) FROM midia $whereCount");
-$stmtTodos->execute($paramsCount);
-$countTodos = (int)$stmtTodos->fetchColumn();
-
-$stmtFotos = $pdo->prepare("SELECT COUNT(*) FROM midia $whereCount AND tipo = 'foto'");
-$stmtFotos->execute($paramsCount);
-$countFotos = (int)$stmtFotos->fetchColumn();
-
-$stmtVideos = $pdo->prepare("SELECT COUNT(*) FROM midia $whereCount AND tipo = 'video'");
-$stmtVideos->execute($paramsCount);
-$countVideos = (int)$stmtVideos->fetchColumn();
-
-// Query principal paginada
-$where  = $whereCount;
-$params = $paramsCount;
 if ($filtroTipo) {
     $where .= " AND tipo = :tipo";
     $params[':tipo'] = $filtroTipo;
 }
 
-$total = $filtroTipo === 'foto' ? $countFotos : ($filtroTipo === 'video' ? $countVideos : $countTodos);
+$stmtTotal = $pdo->prepare("SELECT COUNT(*) FROM midia $where");
+$stmtTotal->execute($params);
+$total = (int)$stmtTotal->fetchColumn();
 $pag   = paginar($total, $porPagina, $paginaActual);
 
 $params[':limit']  = $porPagina;
@@ -54,7 +48,7 @@ foreach ($params as $k => $v) {
 $stmt->execute();
 $items = $stmt->fetchAll();
 
-// Helper local para montar URLs preservando os dois filtros
+// Helper local para montar URLs preservando os filtros
 $galeriaUrl = function(string $tipo, string $cat, int $p = 1): string {
     $q = [];
     if ($tipo !== '') $q['tipo'] = $tipo;
@@ -70,43 +64,46 @@ $galeriaUrl = function(string $tipo, string $cat, int $p = 1): string {
     <div class="container page-hero-content">
         <div class="breadcrumb"><a href="<?= url('/') ?>">Início</a> <span>/</span> Galeria</div>
         <h1 style="color:var(--white);font-weight:900;">Galeria Multimédia</h1>
-        <p style="color:rgba(255,255,255,.75);font-size:16px;margin-top:8px;max-width:540px;">Explore fotografias e vídeos dos nossos projetos, operações e iniciativas em <?= htmlspecialchars(config('pais', 'Angola')) ?>.</p>
+        <p style="color:rgba(255,255,255,.75);font-size:16px;margin-top:8px;max-width:540px;">Explore os nossos projetos, operações e iniciativas em <?= htmlspecialchars(config('pais', 'Angola')) ?>.</p>
     </div>
 </section>
 
 <section class="section section-light">
     <div class="container">
-        <!-- Filtros organizados em 2 níveis: Tipo + Setor -->
-        <div class="gallery-filters">
-            <div class="gallery-filters-top">
+        <!-- Barra minimalista de 1 linha -->
+        <div class="gallery-toolbar">
+            <div class="gallery-toolbar-left">
+                <?php if ($mostrarAbas): ?>
                 <div class="gallery-type-tabs" role="tablist" aria-label="Filtrar por tipo de média">
-                    <a href="<?= htmlspecialchars($galeriaUrl('', $filtroCat)) ?>" class="type-tab <?= !$filtroTipo ? 'active' : '' ?>">
-                        Tudo <span class="tab-count"><?= $countTodos ?></span>
-                    </a>
-                    <a href="<?= htmlspecialchars($galeriaUrl('foto', $filtroCat)) ?>" class="type-tab <?= $filtroTipo === 'foto' ? 'active' : '' ?>">
-                        📷 Fotos <span class="tab-count"><?= $countFotos ?></span>
-                    </a>
-                    <a href="<?= htmlspecialchars($galeriaUrl('video', $filtroCat)) ?>" class="type-tab <?= $filtroTipo === 'video' ? 'active' : '' ?>">
-                        🎥 Vídeos <span class="tab-count"><?= $countVideos ?></span>
-                    </a>
+                    <a href="<?= htmlspecialchars($galeriaUrl('', $filtroCat)) ?>" class="type-tab <?= !$filtroTipo ? 'active' : '' ?>">Tudo</a>
+                    <a href="<?= htmlspecialchars($galeriaUrl('foto', $filtroCat)) ?>" class="type-tab <?= $filtroTipo === 'foto' ? 'active' : '' ?>">Fotos</a>
+                    <a href="<?= htmlspecialchars($galeriaUrl('video', $filtroCat)) ?>" class="type-tab <?= $filtroTipo === 'video' ? 'active' : '' ?>">Vídeos</a>
                 </div>
-                <div class="gallery-summary">
-                    <span><?= $total ?> <?= $total === 1 ? 'item' : 'itens' ?></span>
-                    <?php if ($filtroTipo || $filtroCat): ?>
-                        · <a href="<?= url('/galeria') ?>" class="gallery-clear-link">Limpar filtros</a>
-                    <?php endif; ?>
-                </div>
+                <?php else: ?>
+                <span class="gallery-count-label">
+                    <strong><?= $hasVideos && !$hasFotos ? 'Galeria de Vídeos' : 'Galeria de Fotos' ?></strong>
+                    · <?= $total ?> <?= $total === 1 ? 'item' : 'itens' ?>
+                </span>
+                <?php endif; ?>
             </div>
 
-            <div class="gallery-cat-chips" aria-label="Filtrar por setor">
-                <a href="<?= htmlspecialchars($galeriaUrl($filtroTipo, '')) ?>" class="filter-chip <?= !$filtroCat ? 'active' : '' ?>">
-                    Todos os Setores
-                </a>
-                <?php foreach ($categorias as $cat): ?>
-                <a href="<?= htmlspecialchars($galeriaUrl($filtroTipo, $cat)) ?>" class="filter-chip <?= $filtroCat === $cat ? 'active' : '' ?>">
-                    <?= htmlspecialchars(iconeCategoria($cat)) ?> <?= htmlspecialchars(labelCategoria($cat)) ?>
-                </a>
-                <?php endforeach; ?>
+            <div class="gallery-toolbar-right">
+                <form method="GET" action="<?= url('/galeria') ?>" class="gallery-filter-form">
+                    <?php if ($filtroTipo): ?>
+                        <input type="hidden" name="tipo" value="<?= htmlspecialchars($filtroTipo) ?>">
+                    <?php endif; ?>
+                    <select name="cat" class="gallery-sector-select" aria-label="Filtrar por setor" onchange="this.form.submit()">
+                        <option value="">Todos os setores</option>
+                        <?php foreach ($categorias as $cat): ?>
+                        <option value="<?= htmlspecialchars($cat) ?>" <?= $filtroCat === $cat ? 'selected' : '' ?>>
+                            <?= htmlspecialchars(labelCategoria($cat)) ?>
+                        </option>
+                        <?php endforeach; ?>
+                    </select>
+                </form>
+                <?php if ($filtroTipo || $filtroCat): ?>
+                    <a href="<?= url('/galeria') ?>" class="gallery-clear-link">Limpar</a>
+                <?php endif; ?>
             </div>
         </div>
 
@@ -120,7 +117,7 @@ $galeriaUrl = function(string $tipo, string $cat, int $p = 1): string {
             <?php endif; ?>
         </div>
         <?php else: ?>
-        <!-- Grelha uniforme 16:10 com cartões estruturados -->
+        <!-- Grelha uniforme 16:10 -->
         <div class="gallery-portfolio-grid">
             <?php foreach ($items as $item):
                 $catLabel = labelCategoria($item['categoria']);
@@ -143,7 +140,7 @@ $galeriaUrl = function(string $tipo, string $cat, int $p = 1): string {
                     <?php endif; ?>
                     <span class="media-card-play" aria-hidden="true">▶</span>
                     <div class="media-card-badges">
-                        <span class="media-badge video">🎥 Vídeo</span>
+                        <span class="media-badge video">Vídeo</span>
                         <?php if (!empty($item['destaque'])): ?>
                         <span class="media-badge featured">⭐ Destaque</span>
                         <?php endif; ?>
@@ -160,12 +157,11 @@ $galeriaUrl = function(string $tipo, string $cat, int $p = 1): string {
                         onclick="abrirLightbox(this)"
                         aria-label="Ampliar foto: <?= htmlspecialchars($titulo) ?>">
                     <img src="<?= htmlspecialchars($mediaSrc) ?>" alt="<?= htmlspecialchars($titulo) ?>" loading="lazy">
+                    <?php if (!empty($item['destaque'])): ?>
                     <div class="media-card-badges">
-                        <span class="media-badge photo">📷 Foto</span>
-                        <?php if (!empty($item['destaque'])): ?>
                         <span class="media-badge featured">⭐ Destaque</span>
-                        <?php endif; ?>
                     </div>
+                    <?php endif; ?>
                     <span class="media-card-zoom" aria-hidden="true">🔍 Ampliar</span>
                 </button>
                 <?php endif; ?>

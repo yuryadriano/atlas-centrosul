@@ -206,6 +206,5 @@ INSERT INTO posts (titulo, slug, resumo, corpo, categoria, publicado) VALUES
 
 -- ------------------------------------------------------------
 -- Mídia de Exemplo
+-- Adicione fotos e vídeos reais através do painel /admin/midia.php
 -- ------------------------------------------------------------
-INSERT INTO midia (titulo, descricao, tipo, url_ou_caminho, categoria, destaque) VALUES
-('Apresentação Institucional Atlas Centro Sul', 'Vídeo de apresentação da empresa e suas áreas de atuação.', 'video', 'https://www.youtube.com/embed/dQw4w9WgXcQ', 'geral', 1);
